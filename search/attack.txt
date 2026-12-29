@@ -1,0 +1,2 @@
+circle of 720 corners 1.0000063, segment 1.0000000, rhombus with diagonals a, b 1.0967063
+cut 0.16051: 700 starts, least scale 1.0001557 (47 corners), 10th 1.0003772; step 1, least of scale(K) - scale(mean of K): -1.11e-15, 3 not measured
