@@ -85,4 +85,4 @@ Each is a contradiction. ∎
 
 **What the check does.** `even.py` tests each set on steps of 0.05° in s, and adds the most that the sum can change within a step. It uses double precision and a margin of 1e-9, not exact fractions. `even_faults.py` plants eight faults, and all are refused.
 
-**What is not by hand.** For Q ≥ 4 the last step of `LONG.md` is a list of 132 cells, checked in double precision. The rest is by hand. At 45° everything is.
+**What is not by hand.** For Q ≥ 4 the last step of `LONG.md` is a list of 22 sets of weights, checked in double precision. The rest is by hand. At 45° everything is.

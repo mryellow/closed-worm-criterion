@@ -1,10 +1,9 @@
-"""long.py long.txt: checks a list of weights for LONG.md.  Plain double precision; the least margin asked is 1e-6, the rounding is under 1e-12.
+"""long.py long.txt: checks the sets of weights for LONG.md.  Plain double precision; the least margin asked is 1e-6, the rounding is under 1e-12.
 
-File:  P p0 s1 s2 ..     the cut angle is at most p0 degrees; the turned steps s_i >= p0
-       G size            the squares of this size (degrees) that meet the region are the top cells, on the lattice from 0
-       c A B h n k:w ..  case c (H or W), a square cell with centre (A, B) and half width h, cut in n x n equal parts; weight w/1000 for the fact k
-For each part the weights give |K| > 1 by the lemma, for every (A, B) in the part.  The cells must cover the region
-0 <= A <= B <= 55.65, 44.3 <= A + B <= 90, for both cases.
+File:  P p0 s1 s2 ..   the cut angle is at most p0 degrees; the turned steps s_i >= p0
+       c k:w k:w ..    a set of weights for case c (H or W): weight w/1000 for the fact k
+The program covers the region 0 <= A <= B <= 55.65, 44.3 <= A + B <= 90 with squares, for both cases. In each square one of the sets must give
+|K| > 1 by the lemma, for every (A, B) in the square. If none does, the square is cut in four.
 
 A fact is (terms, rhs, kind): sum of coef * w(angle) >= rhs (kind '>') or == rhs (kind '=').
 An angle is (group, offset in degrees): group 'B' turns with B, 'A' with -A, 'X' with x0 = B/2, '0' is fixed."""
@@ -72,34 +71,22 @@ def meets(A,B,h):                 # the square meets the region: no side of eith
     return A+h>=0 and A-h<=45 and B+h>=S1/2 and B-h<=BMAX and A-h<=B+h and A+B+2*h>=S1 and A+B-2*h<=90
 def valid(k,A,B,h,p0):            # is the fact proved for every point of the cell in the region? Only fact 6 has a condition: p <= B/2 + A
     return k!='XW' or p0<=max((B-h)/2+max(0,A-h), S1-(B+h)/2)
-def parts(A,B,h,n):
-    for x in range(n):
-        for y in range(n):
-            a2,b2=A-h+(2*x+1)*h/n,B-h+(2*y+1)*h/n
-            if meets(a2,b2,h/n): yield a2,b2
-def covered(done,c,A,B,h):
-    if not meets(A,B,h) or (c,round(A,9),round(B,9),round(h,9)) in done: return True
-    return h>1e-3 and all(covered(done,c,A+dx*h/2,B+dy*h/2,h/2) for dx in(-1,1) for dy in(-1,1))
+def cover(case,F,sets,A,B,h,p0,out):
+    if not meets(A,B,h): return
+    for i,l in enumerate(sets):                       # the set that worked last is tried first
+        if not all(valid(k,A,B,h,p0) for k in l): continue
+        v,R,_,_=bound(F,l,A,B,h)
+        if R>0 and v>1+EPS: sets.insert(0,sets.pop(i)); out[0]=min(out[0],v); out[1]+=1; out[2].add(id(l)); return
+    assert h>.02,'case %s, no set of weights near A = %.2f, B = %.2f'%(case,A,B)
+    for x in(-1,1):
+        for y in(-1,1): cover(case,F,sets,A+x*h/2,B+y*h/2,h/2,p0,out)
 def check(text,say=True):
-    L=[l.split() for l in text.strip().split('\n')]; assert L[0][0]=='P' and L[1][0]=='G'
-    p0=float(L[0][1]); S=tuple(map(float,L[0][2:])); size=float(L[1][1]); assert p0<=S1
-    F={c:facts(c,p0,S) for c in 'HW'}; done=set(); low=9; n_parts=0
-    for l in L[2:]:
-        c,A,B,h,n=l[0],float(l[1]),float(l[2]),float(l[3]),int(l[4]); assert c in 'HW' and h>0 and n>=1
-        lam={x.split(':')[0]:int(x.split(':')[1])/1000 for x in l[5:]}
-        for k,v in lam.items():
-            assert k in F[c],'unknown fact %s'%k; assert F[c][k][2]=='=' or v>=0,'negative weight for %s'%k; assert valid(k,A,B,h,p0),'%s is not valid on the cell %s %g %g %g'%(k,c,A,B,h)
-        for a2,b2 in parts(A,B,h,n):
-            v,R,_,_=bound(F[c],lam,a2,b2,h/n); assert R>0 and v>1+EPS,'cell %s %g %g %g, part at %g %g: length %.6f'%(c,A,B,h,a2,b2,v); low=min(low,v); n_parts+=1
-        done.add((c,round(A,9),round(B,9),round(h,9)))
-    k=0
-    while k*size<=BMAX:
-        j=0
-        while j*size<=BMAX:
-            for c in 'HW': assert covered(done,c,(k+.5)*size,(j+.5)*size,size/2),'not covered: case %s near A = %g, B = %g'%(c,(k+.5)*size,(j+.5)*size)
-            j+=1
-        k+=1
-    if say: print('p <= %g: ACCEPTED. %d cells, %d parts, least length %.4f'%(p0,len(L)-2,n_parts,low))
-    return low
-if __name__=="__main__":
-    for f in sys.argv[1:]: check(open(f).read())
+    L=[l.split() for l in text.strip().split('\n')]; assert L[0][0]=='P'; p0=float(L[0][1]); S=tuple(map(float,L[0][2:])); assert p0<=S1; r=[]
+    for case in 'HW':
+        F=facts(case,p0,S); sets=[{x.split(':')[0]:int(x.split(':')[1])/1000 for x in l[1:]} for l in L[1:] if l[0]==case]
+        for l in sets:
+            for k,v in l.items(): assert k in F,'case %s has no fact %s'%(case,k); assert F[k][2]=='=' or v>=0,'negative weight for %s'%k
+        n=len(sets); out=[9,0,set()]; cover(case,F,sets,28,28,28,p0,out); r.append((n,len(out[2]))+tuple(out[:2]))
+    if say: print('p <= %g: ACCEPTED. '%p0+'; '.join('case %s: %d sets, %d used, least length %.5f, %d squares'%((c,)+q) for c,q in zip('HW',r)))
+    return min(q[2] for q in r)
+if __name__=="__main__": check(open(sys.argv[1]).read())

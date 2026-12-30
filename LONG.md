@@ -88,25 +88,53 @@ Each fact is a sum of widths, with fixed factors, that is at least a fixed numbe
 
 ## 7. The check
 
-The region is 0 ≤ A ≤ B ≤ 55.65°, 44.3° ≤ A + B ≤ 90°. `long.txt` cuts it into square cells, 57 for case H and 75 for case W, and gives weights for each: at least 0 for facts 2 to 7, of any sign for fact 1. Add the facts up with these weights:
+The region is 0 ≤ A ≤ B ≤ 55.65°, 44.3° ≤ A + B ≤ 90°. Take one set of weights: at least 0 for facts 2 to 7, of any sign for fact 1. Add the facts up with these weights:
 
   Σ cᵢ w(vᵢ) ≥ R, and so by the lemma |K| ≥ 2R / max Φ.
 
-`long.py` checks that 2R / max Φ > 1 for every (A, B) in every cell, and that the cells cover the region for both cases. That is a contradiction with |K| ≤ 1. ∎
+**For each (A, B) in the region, and for each case, one of the 22 sets below gives |K| > 1.** That is a contradiction with |K| ≤ 1. ∎
 
-**Between grid points.** A cell is cut in n × n parts. At the centre of a part, Φ is a sum of pieces c · cos(u − ψ) between the kinks vᵢ ± 90°, so its greatest value is found piece by piece, exactly. For another (A, B) in the part, at most h from the centre in each unknown, the angles that turn with B move by at most h, those with −A by h, those with B/2 by h/2. So Φ(u) changes by at most (Λ_B + Λ_A + Λ_X/2) h, where Λ_G is the greatest slope of the part of Φ whose angles turn with G. The slopes are found piece by piece too. The check asks for 2R > (max Φ + that change)(1 + 10⁻⁶).
+The weights are in thousandths. EB and EA are fact 1. Cy is fact 2 at y degrees. D+d is fact 3. TBs and TAs are fact 4 with the step s. HB and HA are fact 5. XH is h(x₀) > b. XW is fact 6, and XTs is fact 7.
 
-**What the check is.** Plain double precision. The least length over all parts is 1.0031, and the rounding is under 10⁻¹². `long.py` has the facts, the exact maximum and the check.
+| Case | Set |
+|---|---|
+| H | EB 181, EA 361, C50 31, C55 58, D+1 2166, D+10 202, TB22.5 161, XH 614 |
+| H | EB 291, EA 323, D+1 5849, D+5 272, TB22.5 99, TA22.5 46, XH 642 |
+| H | EB 95, EA 196, C60 119, C65 14, D+1 294, D+20 158, TB22.5 202, TA22.5 112, TB35 74, TA35 35, XH 489 |
+| H | EB 222, EA 152, C65 23, D+1 1808, D+10 197, TB22.5 131, TA22.5 105, TB35 56, TA35 95, HA 22, XH 530 |
+| H | EB 7, EA 3, C65 37, C70 72, D+1 412, D+20 168, TB22.5 333, TA22.5 304, TB35 3, HA 18, XH 490 |
+| H | EB 209, EA 213, C50 35, C55 30, D+1 2079, D+10 198, TB22.5 133, TA22.5 113, TB35 42, TA35 42, XH 544 |
+| H | EB 40, EA 2, C75 226, C80 76, TB22.5 276, TA22.5 312, TB35 51, HA 5, XH 282 |
+| W | EB 166, EA 77, C80 130, C85 237, TA22.5 28, HB 302, XT22.5 182, XW 227 |
+| W | EB 169, EA 297, C80 31, C85 396, HB 314, XW 203 |
+| W | EB 123, EA 107, C85 102, C90 260, TA22.5 134, HB 161, HA 81, XT22.5 165, XW 198 |
+| W | EB 198, EA 403, C75 28, C80 429, HB 248, XW 132 |
+| W | EB 193, EA 432, C85 413, C90 144, HB 45, XW 171 |
+| W | EB 350, EA 403, C85 78, C90 554, TB22.5 44, TA22.5 5 |
+| W | EB 138, EA 102, C80 3, C85 350, TA22.5 128, HB 170, HA 86, XT22.5 210, XW 153 |
+| W | EB 122, EA 242, C80 403, C85 45, TA22.5 5, HB 182, XT22.5 99, XW 258 |
+| W | EB 306, EA 428, C90 165, C95 538 |
+| W | EB 278, EA 305, C80 385, C85 110, TB22.5 130, TA22.5 4, HB 76, XT22.5 120 |
+| W | EB 203, EA 329, C80 266, C85 146, HB 327, XW 161 |
+| W | EB 248, EA 237, C80 145, C85 278, TB22.5 131, TA22.5 22, HB 119, HA 39, XT22.5 175 |
+| W | EB 323, EA 456, C80 503, C85 14, HB 198 |
+| W | EB 256, EA 493, C85 106, C90 392, HB 271 |
+| W | EB 381, EA 385, C90 582, TB22.5 47, TA22.5 62 |
 
-**An example.** The cell 16° ≤ A, B ≤ 24°, case H, has the weights 0.385 for w(B), 0.385 for w(−A), 7.925 for w(90°) − w(91°), and 0.717 for h(B/2) > b. So R = 0.385 · 2a + 0.717 b = 0.52157. At A = B = 22.18° the greatest value of Φ is 1.00286, so |K| ≥ 1.0402. Over the parts of this cell that meet the region the least is 1.0150. In case W the same cell needs no T at all: 0.381 w(B) + 0.389 w(−A) + 0.104 w(60°) + 0.616 w(95°) gives 1.0113.
+**Between points.** `long.py` starts with one square over the region. In a square with half side h, it tries the sets at the centre. There Φ is a sum of pieces c · cos(u − ψ) between the kinks vᵢ ± 90°, so its greatest value is found piece by piece, exactly. For another (A, B) in the square, the angles that turn with B move by at most h, those with −A by h, those with
+B/2 by h/2. So Φ(u) changes by at most (Λ_B + Λ_A + Λ_X/2) h, where Λ_G is the greatest slope of the part of Φ whose angles turn with G. The slopes are found piece by piece too. If a set gives 2R > (max Φ + that change)(1 + 10⁻⁶), the square is done. If none does, it is cut in four. This ends with 1,069 squares in case H and 772 in case W.
+
+**What the check is.** Plain double precision. The rounding is under 10⁻¹². `long.py` has the facts, the exact maximum and the check. `long_make.py` finds the sets, and is not trusted.
+
+**An example.** At A = B = 22.18° in case H, take the weights 0.385 for w(B), 0.385 for w(−A), 7.925 for w(90°) − w(91°), and 0.717 for h(B/2) > b. So R = 0.385 · 2a + 0.717 b = 0.52157. The greatest value of Φ is 1.00286, so |K| ≥ 1.0402.
 
 ## Tests
 
 | Test | Result |
 |---|---|
-| `long.py long.txt` | Accepted, 132 cells, 1,759 parts, least length 1.0031 |
-| `long_second.py long.txt .15`, separate code, 42,214 points (A, B) | Every point is covered in both cases, least length 1.0046 |
-| `long_faults.py long.txt`, ten planted faults | All refused |
+| `long.py long.txt` | Accepted, 7 sets in case H and 15 in case W |
+| `long_second.py long.txt .2`, separate code, 23,766 points (A, B) | At each point the best set gives at least 1.0016 in case H and 1.0007 in case W |
+| `long_faults.py long.txt`, 31 planted faults, one for each set left out | All refused |
 | Lemmas 2 and 3 on 40,000 random curves, by separate code (not kept) | Both hold |
 | The facts on curves that have no copy, from a linear program (not kept) | All hold |
 | Attack at p = 2°, 5.625° and 22.5°: hill climbing for a short curve with no copy and a width over b (not kept) | Least length 1.0004, a doubled segment a little longer than 1/2 |
@@ -116,7 +144,7 @@ A doubled segment of length over 1/2 has W or H at every angle, so such curves c
 ## What was found on the way (numerical only)
 
 - With all the information of `EVEN.md` (T on the whole of [B′, B] and [−A, −A′]) a linear program gives least length 1.035, at A′ = B′ = 0, A + B near 44°, nearly the same for p = 1°, 2° and 5°. The slack of the earlier grid went to 0 with p only because T was used at four places.
-- The best weights for the facts above give at least 1.026 in case H and 1.019 in case W, on a grid of 2°. The list `long.txt` asks for 1.003 only, to have large cells. With no case at x₀ the best is 1.002, near A + B = 90°: positive, but too thin to rely on.
+- The best weights for the facts above give at least 1.026 in case H and 1.019 in case W, on a grid of 2°. A first list had 132 cells, each with its own weights, and gave 1.003. The 22 sets give less, because each has to serve a larger part of the region. With no case at x₀ the best is 1.002, near A + B = 90°: positive, but too thin to rely on.
 - The same facts with p₀ = 30° are not enough: fact 6 needs p ≤ B/2 + A, which fails for small A. For 22.5° < p < 45° nothing is proved here.
 
 ## Not done

@@ -1,8 +1,8 @@
-"""long_second.py long.txt .15: a second check of long.txt, written from LONG.md without the code of long.py. It tests points (A, B) on a grid, not the parts between them. Needs numpy."""
+"""long_second.py long.txt .2: a second check of long.txt, written from LONG.md without the code of long.py. It tests points (A, B) on a grid, not the parts between them. Needs numpy."""
 import numpy as np,math,sys
 from multiprocessing import Pool
 pi=math.pi;a=1/pi;b=math.sqrt(.25-a*a);d=math.radians
-L=[l.split() for l in open(sys.argv[1])]; cells=L[2:]; step=float(sys.argv[2])
+L=[l.split() for l in open(sys.argv[1])]; cells=L[1:]; step=float(sys.argv[2])
 def rows(k,A,B,case):                     # list of (coef, angle array deg), rhs
     one=np.ones_like(A); x=B/2
     if k=='EB': return [(1,B)],a
@@ -19,19 +19,15 @@ def rows(k,A,B,case):                     # list of (coef, angle array deg), rhs
     raise ValueError(k)
 g=np.arange(0,55.65+step,step); AA,BB=[z.ravel() for z in np.meshgrid(g,g)]; m=(AA<=BB)&(AA+BB>=44.3)&(AA+BB<=90)&(BB<=55.65); AA,BB=AA[m],BB[m]
 def one(c):
-    case,A0,B0,h=c[0],*map(float,c[1:4]); m=(abs(AA-A0)<=h+1e-9)&(abs(BB-B0)<=h+1e-9); A,B=AA[m],BB[m]
-    if not len(A): return case,m,9.
-    V=[];R=0
-    for q in c[5:]:
+    case=c[0]; m=(AA+BB/2>=22.5) if any(q[:2]=='XW' for q in c) else np.ones(len(AA),bool); A,B=AA[m],BB[m]; V=[];R=0
+    for q in c[1:]:
         k,w=q.split(':'); w=int(w)/1000; assert k[0]=='E' or w>=0; r,y=rows(k,A,B,case); R+=w*y; V+=[(w*z,np.radians(v)) for z,v in r]
     best=np.full(len(A),-9.); us=[np.full(len(A),u) for u in np.radians(np.arange(0,180,.25))]+[v+pi/2 for _,v in V]
-    # Phi is smooth between kinks, |Phi''|<=S there: a grid of .25 deg misses at most S*(.125deg)^2/2 of an inner maximum
+    # Phi is smooth between kinks, and |Phi''| is at most the sum of |weights| there: a grid of .25 degrees misses at most that times (.125 degrees)^2/2
     for u in us: best=np.maximum(best,sum(z*np.abs(np.cos(u-v)) for z,v in V))
-    best+=sum(abs(z) for z,_ in V)*d(.25)**2/2
-    assert R>0; return case,m,2*R/best
+    best+=sum(abs(z) for z,_ in V)*d(.25)**2/8; assert R>0; return case,m,2*R/best
 if __name__=='__main__':
-    T={c:np.zeros(len(AA)) for c in 'HW'}; low=9
+    T={c:np.zeros(len(AA)) for c in 'HW'}
     with Pool(4) as p:
-        for case,m,v in p.imap(one,cells): 
-            low=min(low,np.min(v)); T[case][m]=np.maximum(T[case][m],v)
-    print(len(AA),'points; least length H %.5f W %.5f; least over any cell %.5f; uncovered %d'%(T['H'].min(),T['W'].min(),low,(T['H']==0).sum()+(T['W']==0).sum()))
+        for case,m,v in p.imap(one,cells): T[case][m]=np.maximum(T[case][m],v)
+    print(len(AA),'points; least length of the best set: H %.5f, W %.5f'%(T['H'].min(),T['W'].min())); sys.exit(int(min(T["H"].min(),T["W"].min())<=1))

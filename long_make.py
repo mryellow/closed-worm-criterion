@@ -1,71 +1,53 @@
-"""long_make.py 22.5 8 out.txt 22.5,35: finds the weights that long.py checks, for square cells of the given size, split in four where one set is not enough. Needs numpy and scipy. Nothing here is trusted."""
-import sys, numpy as np, math
+"""long_make.py out.txt: finds sets of weights for long.py. Needs numpy and scipy. Nothing here is trusted. Each set is grown over as many points (A, B) as it can hold. Then the sets that are not needed are dropped."""
+import numpy as np,sys
+from long import facts,rad,base,check
 from scipy.optimize import linprog
-from long import *
-from long import facts,bound,meets,valid,S1,BMAX,base,rad
-def phi_rows(F,names,A,B,us):
-    M=np.zeros((len(us),len(names)))
-    for j,k in enumerate(names):
-        for co,(g,o) in F[k][0]: M[:,j]+=co*np.abs(np.cos(us-rad(base(g,A,B)+o)))
-    return M
-def usable(F,A,B): return list(F)
-def find(case,A,B,p0,S,target=None,pen=0.002,nu=720):
-    F=facts(case,p0,S); names=usable(F,A,B); us=np.linspace(0,pi,nu,endpoint=False)
-    M=phi_rows(F,names,A,B,us); r=np.array([F[k][1] for k in names])
-    bnds=[(None,None) if F[k][2]=='=' else (0,None) for k in names]
-    # moving weight (a proxy for the slack between grid points)
-    mov=np.array([sum(abs(co)*{'0':0,'B':1,'A':1,'X':.5}[g] for co,(g,o) in F[k][0]) for k in names])
-    # variables: lam (n), absolute parts for free ones handled by splitting
-    n=len(names); free=[j for j in range(n) if bnds[j][0] is None]
-    # split free variables into plus and minus parts
-    M2=np.hstack([M,-M[:,free]]); r2=np.concatenate([r,-r[free]]); mov2=np.concatenate([mov,mov[free]])
-    res=linprog(-(r2-pen*mov2),A_ub=M2,b_ub=np.ones(len(us)),bounds=(0,None),method='highs')
-    if res.status!=0: return None
-    x=res.x; lam={}
-    for j,k in enumerate(names):
-        v=x[j]-(x[n+free.index(j)] if j in free else 0.)
-        if abs(v)>1e-7: lam[k]=round(v,4)
-    return lam
-MARGIN=0.003
-def sub(A,B,h,n):
-    for x in range(n):
-        for y in range(n):
-            a2,b2=A-h+(2*x+1)*h/n,B-h+(2*y+1)*h/n
-            if meets(a2,b2,h/n): yield a2,b2
-def cell(case,A,B,h,p0,S,nmax=16):
-    F=facts(case,p0,S); best=None
-    # centre of the part of the cell inside the region, for the search
-    pts=[(x,y) for x,y in sub(A,B,h,8)]
-    if not pts: return []
-    ca=sum(x for x,_ in pts)/len(pts); cb=sum(y for _,y in pts)/len(pts)
-    for pen in (0.002,0.01,0.03):
-        lam=find(case,ca,cb,p0,S,pen=pen)
-        if lam is None: continue
-        lam={k:round(v,3) for k,v in lam.items() if valid(k,A,B,h,p0) and round(v,3)!=0}
-        n=1
-        while n<=nmax:
-            low=min(bound(F,lam,x,y,h/n)[0] for x,y in sub(A,B,h,n))
-            if low>1+MARGIN: return [(case,A,B,h,n,lam,low)]
-            n*=2
-    if h<0.05: raise SystemExit('FAILED at %s %g %g %g'%(case,A,B,h))
-    out=[]
-    for dx in (-1,1):
-        for dy in (-1,1):
-            if meets(A+dx*h/2,B+dy*h/2,h/2): out+=cell(case,A+dx*h/2,B+dy*h/2,h/2,p0,S,nmax)
-    return out
-if __name__=="__main__":
-    p0=float(sys.argv[1]); size=float(sys.argv[2]); S=tuple(map(float,sys.argv[4].split(',')))
-    cases=sys.argv[5] if len(sys.argv)>5 else 'HW'
-    with open(sys.argv[3],'w') as f:
-        f.write('P %g %s\nG %g\n'%(p0,' '.join('%g'%s for s in S),size))
-        for case in cases:
-            A=size/2
-            while A-size/2<=BMAX:
-                B=size/2
-                while B-size/2<=BMAX:
-                    if meets(A,B,size/2):
-                        for (c,A_,B_,h,n,lam,low) in cell(case,A,B,size/2,p0,S):
-                            f.write('%s %.10g %.10g %.10g %d %s\n'%(c,A_,B_,h,n,' '.join('%s:%d'%(k,round(v*1000)) for k,v in lam.items()))); f.flush()
-                            print(c,A_,B_,h,n,'%.4f'%low,flush=True)
-                    B+=size
-                A+=size
+from multiprocessing import Pool
+U=np.radians(np.arange(0,180,1.)); BM=55.65
+class Case:
+    def __init__(s,case,st):
+        F=facts(case,22.5,(22.5,35.)); s.case=case; s.names=[k for k in F if k!='XW']+['XW']*(case=='W'); g=np.arange(0,BM,st)
+        s.P=np.array(sorted({(round(A,6),round(B,6)) for B in np.r_[g,BM] for A in np.r_[g,44.3-B,90-B] if 0<=A<=B and 44.3-1e-9<=A+B<=90+1e-9}))
+        s.M=np.array([[sum(c*np.abs(np.cos(U-rad(base(G,A,B)+o))) for c,(G,o) in F[k][0]) for k in s.names] for A,B in s.P]).transpose(0,2,1)
+        s.R=np.array([F[k][1] for k in s.names]); s.free=np.array([F[k][2]=='=' for k in s.names]); s.xw=s.P[:,1]/2+s.P[:,0]>=22.5
+    def solve(s,idx,xw):                         # greatest right side with Phi <= 1 at the points idx; rows are added when they are broken
+        bd=[(-9,9) if f else (0,9) for f in s.free]; rows=[(idx[0],u) for u in range(0,180,6)]
+        if s.case=='W' and not xw: bd[-1]=(0,0)
+        while 1:
+            A=np.array([s.M[i,u] for i,u in rows]); l=linprog(-s.R+1e-4*(~s.free),A_ub=A,b_ub=np.ones(len(A)),bounds=bd,method='highs').x; V=s.M[idx]@l
+            new=[q for q in ((idx[i],int(np.argmax(V[i]))) for i in np.nonzero(V.max(1)>1.0003)[0]) if q not in rows]
+            if not new: return 2*s.R@l/max(1,V.max()),l
+            rows+=new[:60]
+    def good(s,l,m): v=2*s.R@l/(s.M@l).max(1)>=m; return v&s.xw if s.case=='W' and l[-1]>0 else v
+    def grow(s,i0,xw,asp,pool,goal):
+        o=[i for i in np.argsort(np.hypot((s.P[:,0]-s.P[i0,0])*asp,s.P[:,1]-s.P[i0,1])) if pool[i] and (not xw or s.xw[i])]; lo,hi,best=0,len(o)+1,None
+        while hi-lo>1:
+            m=(lo+hi)//2; v,l=s.solve(np.array(o[:m]),xw)
+            if v>=goal: lo,best=m,l
+            else: hi=m
+        return None if best is None else np.round(best,3)
+def seed(q): return K.grow(*q)
+def drop(L):
+    try: check('\n'.join(L),False); return True
+    except AssertionError: return False
+if __name__=='__main__':
+    out=['P 22.5 22.5 35']
+    for case in 'HW':
+        X=(0,1) if case=='W' else (0,); K=Case(case,2.5); al=np.ones(len(K.P),bool)
+        with Pool(4) as p: C=[l for l in p.map(seed,[(i,x,s,al,1.006) for i in range(0,len(K.P),max(1,len(K.P)//70)) for x in X for s in(.6,1.6) if not x or K.xw[i]],2) if l is not None]
+        S=[]; left=al.copy()
+        while left.any() and C:
+            l=max(C,key=lambda l:(K.good(l,1.0055)&left).sum()); n=K.good(l,1.0055)&left
+            if not n.any(): break
+            left&=~n; S.append(l)
+        K=Case(case,.8); left=~np.any([K.good(l,1.0025) for l in S],0)      # a finer grid: more sets where these fail
+        while left.any():
+            i=np.nonzero(left)[0]; C=[l for l in (K.grow(j,x,1,left,1.004) for j in i[::max(1,len(i)//8)] for x in X if not x or K.xw[j]) if l is not None]; l=max(C,key=lambda l:(K.good(l,1.0025)&left).sum()); left&=~K.good(l,1.0025); S.append(l)
+        out+=[case+' '+' '.join('%s:%d'%(k,round(1000*x)) for k,x in zip(K.names,l) if abs(x)>5e-4) for l in S]; print(case,len(S),'sets',flush=True)
+    check('\n'.join(out))
+    with Pool(4) as p:
+        while 1:
+            c=[i for i,x in enumerate(p.map(drop,[out[:i]+out[i+1:] for i in range(1,len(out))]),1) if x]
+            if not c: break
+            out.pop(c[-1])
+    open(sys.argv[1],'w').write('\n'.join(out)+'\n'); check('\n'.join(out))
