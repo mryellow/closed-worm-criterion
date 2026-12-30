@@ -7,13 +7,16 @@ Given such a condition, the smallest shape of the family is ordinary calculus. T
 
 **Where it stands (2026-12-30).** There is an exact condition for a rectangle 1/π wide with one corner cut at 45°: the circle and the doubled segment fit. The proof is `ARGUMENT.md`: a mean over all angles covers every curve
 no longer than the rectangle, and 20 cases, checked in exact fractions, cover the longer ones. It is the least area for one corner cut at 45° and any width.
-**At nearly every other angle the condition fails** (`ANGLES.md`): a circle with a small ripple is shorter and still does not fit. The exceptions are 90° over an even number, and at 45°, 22.5°, 15° and 11.25° the condition is proved exact (`EVEN.md`). 90°/10, 90°/12 and so on are open. No mathematician has read any of these arguments.
+**At nearly every other angle the condition fails** (`ANGLES.md`): a circle with a small ripple is shorter and still does not fit. The exceptions are 90° over an even number, and at 45°, 22.5°, 15° and 11.25° the condition is proved exact (`EVEN.md`). 90°/10, 90°/12 and so on are open. 
+**Smaller covers.** 0.107995 (`TILT.md`): a parallelogram with an angle of 85° and one corner cut. 0.108927 (`COVER.md`): one corner cut at 52.76°, a little less deep than the circle allows. The mean is not enough there, but the mean and convexity are. No mathematician has read any of these arguments.
 
 | Shape | Exact condition | Least area |
 |---|---|---|
 | Triangle (Eggleston 1957) | the circle fits | 0.13162 |
 | Rectangle (Schaer and Wetzel 1972) | the circle and the segment fit | 0.12274 |
 | Rectangle 1/π wide, one corner cut at 45° (here) | the circle and the segment fit | **0.109855** |
+| One corner cut at 52.76° (here, `COVER.md`) | enough, not exact | 0.108927 |
+| Parallelogram of 85°, one corner cut (here, `TILT.md`) | enough, not exact | **0.107995** |
 | One corner cut at 45°, Füredi and Wetzel 2011 | enough, not exact | 0.112242 |
 | Two corners cut, Wichiramala 2018 | enough, numerical | 0.110230 |
 
@@ -34,8 +37,9 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 
 1. Is the condition exact at 90°/Q for every even Q? It is proved for Q = 2, 4, 6 and 8. One proof for all even Q is missing.
    At the other angles a third curve is needed. The first ripple that works depends on p/90° as a fraction, so one curve for all angles is not to be expected.
-2. A second corner cut. A cut at both ends has two conditions that a half turn swaps, so step 1 of the argument changes.
-3. That nothing smaller works, over all convex shapes. There is no method for this yet.
+2. A shape without two pairs of parallel sides. The sister project's numbers suggest that a general pentagon can go to about 0.1067, but then a curve may not be replaced by one with a centre, and the proof grows too fast (`TILT.md`).
+3. A second corner cut. A cut at both ends has two conditions that a half turn swaps, so step 1 of the argument changes.
+4. That nothing smaller works, over all convex shapes. There is no method for this yet.
 
 ## What happened
 
@@ -49,6 +53,10 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 | Step 2 on random numbers, `checks.py` | The least sum is positive. With a planted wrong weight it is negative |
 | The 20 cases, `certificate.py check cases.txt` | Accepted, least length 1.002420 |
 | Four angles, `even.py even/*.txt` | Accepted, least length 1.0003 |
+| The cover 0.108927, `cover.py cover.txt` | Accepted, 386 leaves for the mean, least length 1.0003 for the long curves |
+| The cover 0.107995, `tilt.py tilt.gz` | Accepted, 8,292 leaves, least mean 1.0000022 |
+| Planted faults, `tilt_faults.py` | All refused |
+| Planted faults, `cover_faults.py` | All 12 refused |
 | Planted faults, `even_faults.py` | All 8 refused |
 | Planted faults, `faults.py` | All 10 refused. The lemma holds on 20,000 random curves, with least ratio 1.000000 |
 | Attack, 1,400 starts with 16 to 48 corners, `attack` | Least scale 1.00016. With legs 0.1625 it is 0.9967. Step 1 holds to 1e-15 |
@@ -70,9 +78,6 @@ A scale under 1 is a curve that does not fit. The random starts missed the curve
 **The ripples of `ANGLES.md`, built from the formula** (`ripple`). At 18°, 25°, 30°, 36°, 38°, 41°, 43°, 44°, 46°, 47°, 50° and 60° the curve has no copy, by the conditions and by the fitter. At 45°, 22.5° and 15° there is no such ripple.
 They are small, so the failures are too: 0.0000001 to 0.000015. The worst curves found by search are far larger (`worst`): scale 0.9929 at 30° and 0.9747 at 60°.
 
-**A smaller cover near 51.5°, numerical.** Divide the area by the square of the least scale found (300 starts each): 0.109288 at 49°, 0.109168 at 51°, 0.109157 at 51.5°, 0.109165 at 52°, and 0.109855 at 45°. A missed curve would raise these.
-So 45° has the clean condition, but it is probably not the best angle.
-
 **A fault in a test.** An earlier search said that legs 12% longer than the first rule's still held every curve. The circle does not fit there. That search had only curves with few corners.
 
 ## How to run
@@ -80,6 +85,8 @@ So 45° has the clean condition, but it is probably not the best angle.
 ```bash
 python3 checks.py && python3 certificate.py check cases.txt && python3 faults.py     # the proof's checks, seconds
 python3 even.py even/*.txt && python3 even_faults.py     # EVEN.md, seconds
+python3 cover.py cover.txt && python3 cover_faults.py     # COVER.md, seconds
+python3 tilt.py tilt.gz && python3 tilt_faults.py     # TILT.md, seconds
 cd search && cargo build --release; A="0.318309886184 0.385588921448"; L=0.160509842427
 OUT=/tmp/raw target/release/slices 1.002 5 $A $L 4 34 90 && python3 ../certificate.py make /tmp/raw ../cases.txt      # writes the cases again
 target/release/attack $A $L 700 1 2; target/release/slope $A 0.18141 260 1 4 0.15222
