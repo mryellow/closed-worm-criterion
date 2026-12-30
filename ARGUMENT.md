@@ -43,3 +43,6 @@ Split the directions of D into 14 slices. In a slice from u to v (unit vectors),
 W, H or T holds there, which gives three cases, each with one inequality more. `cases.txt` lists 20 cases in all, and in each the lemma gives a length of at least 1.0024. That is a contradiction. ∎
 
 `certificate.py` checks the list in exact fractions, with rational bounds for π and the roots.
+
+**Any width.** The same area is the least for every rectangle a × b, a ≤ b, with one corner cut at 45°. The circle needs a ≥ 1/π and s ≤ a + b − (2 + √2)c, and the segment needs a² + b² ≥ 1/4, as no two points of the shape are farther apart than the diagonal. If b ≥ (2 + √2)c = 0.5434,
+the area is at least ab − a²/2 > 0.12. Otherwise s < a, and with the longest legs the area A = ab − s²/2 has slopes b − s > 0 in a and a − s > 0 in b. So the least is on a² + b² = 1/4. Along it dA/da = (b − a)(a + b − s)/b ≥ 0, so the least is at a = 1/π.

@@ -6,7 +6,8 @@ Which convex shapes hold every closed curve of length 1? One argument for all cu
 Given such a condition, the smallest shape of the family is ordinary calculus. The far end of this is Moser's worm problem for closed curves: the smallest convex shape of any kind.
 
 **Where it stands (2026-12-30).** There is an exact condition for a rectangle 1/π wide with one corner cut at 45°: the circle and the doubled segment fit. The proof is `ARGUMENT.md`: a mean over all angles covers every curve
-no longer than the rectangle, and 20 cases, checked in exact fractions, cover the longer ones. No mathematician has read it. At other angles of the cut the condition seems to fail, and another curve decides.
+no longer than the rectangle, and 20 cases, checked in exact fractions, cover the longer ones. It is the least area for one corner cut at 45° and any width.
+**At nearly every other angle the condition fails** (`ANGLES.md`): a circle with a small ripple is shorter and still does not fit. The exceptions are 90° over an even number, and at 45°, 22.5°, 15° and 11.25° the condition is proved exact (`EVEN.md`). 90°/10, 90°/12 and so on are open. No mathematician has read any of these arguments.
 
 | Shape | Exact condition | Least area |
 |---|---|---|
@@ -31,7 +32,8 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 
 ## Open
 
-1. Which curve decides when the cut is not at 45°? If it has a clean form, the mean may extend to other angles.
+1. Is the condition exact at 90°/Q for every even Q? It is proved for Q = 2, 4, 6 and 8. One proof for all even Q is missing.
+   At the other angles a third curve is needed. The first ripple that works depends on p/90° as a fraction, so one curve for all angles is not to be expected.
 2. A second corner cut. A cut at both ends has two conditions that a half turn swaps, so step 1 of the argument changes.
 3. That nothing smaller works, over all convex shapes. There is no method for this yet.
 
@@ -39,12 +41,15 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 
 1. **The first rule is known, and not exact.** "Turn until the width is a" gives 0.112216 at best (`one_corner.py`), and so do the published proofs. A curve can be worst at just that angle.
 2. **What replaced it:** the mean over all angles, four directions at a time. It needs the weights of a 45° cut.
-3. **The long curves** first had a patchwork of cases on a grid. It came from a misread table: the bad values were for curves longer than b across a box only a wide, and there are none. It is gone.
+3. **The long curves need no tree of cases.** Turn K until its height is exactly b, and on until its width is exactly a. The cut must stop it at both, and that makes it too long (`EVEN.md`). This came last, after a deeper tree at 22.5° had stalled.
+4. **The long curves** first had a patchwork of cases on a grid. It came from a misread table: the bad values were for curves longer than b across a box only a wide, and there are none. It is gone.
 
 | Check | Result |
 |---|---|
 | Step 2 on random numbers, `checks.py` | The least sum is positive. With a planted wrong weight it is negative |
 | The 20 cases, `certificate.py check cases.txt` | Accepted, least length 1.002420 |
+| Four angles, `even.py even/*.txt` | Accepted, least length 1.0003 |
+| Planted faults, `even_faults.py` | All 8 refused |
 | Planted faults, `faults.py` | All 10 refused. The lemma holds on 20,000 random curves, with least ratio 1.000000 |
 | Attack, 1,400 starts with 16 to 48 corners, `attack` | Least scale 1.00016. With legs 0.1625 it is 0.9967. Step 1 holds to 1e-15 |
 
@@ -60,7 +65,13 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 | 50° | 0.108930 | 0.99904 |
 | 60° | 0.107059 | 0.97476 |
 
-A scale under 1 is a curve that does not fit. So away from 45° another curve decides, and the circle and the segment are not enough. Near 45° this is not settled.
+A scale under 1 is a curve that does not fit. The random starts missed the curve at 43°, where the scale found is over 1. `ANGLES.md` proves that there is one.
+
+**The ripples of `ANGLES.md`, built from the formula** (`ripple`). At 18°, 25°, 30°, 36°, 38°, 41°, 43°, 44°, 46°, 47°, 50° and 60° the curve has no copy, by the conditions and by the fitter. At 45°, 22.5° and 15° there is no such ripple.
+They are small, so the failures are too: 0.0000001 to 0.000015. The worst curves found by search are far larger (`worst`): scale 0.9929 at 30° and 0.9747 at 60°.
+
+**A smaller cover near 51.5°, numerical.** Divide the area by the square of the least scale found (300 starts each): 0.109288 at 49°, 0.109168 at 51°, 0.109157 at 51.5°, 0.109165 at 52°, and 0.109855 at 45°. A missed curve would raise these.
+So 45° has the clean condition, but it is probably not the best angle.
 
 **A fault in a test.** An earlier search said that legs 12% longer than the first rule's still held every curve. The circle does not fit there. That search had only curves with few corners.
 
@@ -68,7 +79,9 @@ A scale under 1 is a curve that does not fit. So away from 45° another curve de
 
 ```bash
 python3 checks.py && python3 certificate.py check cases.txt && python3 faults.py     # the proof's checks, seconds
+python3 even.py even/*.txt && python3 even_faults.py     # EVEN.md, seconds
 cd search && cargo build --release; A="0.318309886184 0.385588921448"; L=0.160509842427
 OUT=/tmp/raw target/release/slices 1.002 5 $A $L 4 34 90 && python3 ../certificate.py make /tmp/raw ../cases.txt      # writes the cases again
 target/release/attack $A $L 700 1 2; target/release/slope $A 0.18141 260 1 4 0.15222
+target/release/ripple 2880 43 50 45; target/release/worst 60 300 1 6      # corners, angles; angle, starts, seed, threads. 36, 44, 46 and 60 need more corners
 ```
