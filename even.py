@@ -5,6 +5,7 @@
   B lo hi w..   part 2, height and width: s from lo to hi. Rows: height at 0, width at s, T at 0, T at s, T at s/2 (+, -)"""
 import sys,math
 pi=math.pi; a=1/pi; b=math.sqrt(.25-a*a); c=a/2; EPS=1e-9; rad=math.radians; e=lambda x:(math.cos(x),math.sin(x))
+NEAR=44.35                                               # degrees: A + B up to this is case 1 of EVEN.md, by hand
 def rows(kind,s,p):                                      # (vectors, right side, does it turn with s)
     t=c*(1+math.cos(p)+math.sin(p)); T=lambda x,m:[([(math.cos(p)*e(x)[0],math.cos(p)*e(x)[1]),(math.sin(p)*e(x+pi/2)[0],math.sin(p)*e(x+pi/2)[1]),e(x+g)],t,m) for g in(p,-p)]
     if kind=='H': return [([e(pi/2)],b/2,0),([e(s+pi/2)],b/2,1)]+T(0,0)+T(s,1)
@@ -30,9 +31,9 @@ def check(text,say=True):
         k=l.index(':'); N=list(map(int,l[1:k])); w=[int(x)/1000 for x in l[k+1:]]; assert len(w)==2*len(N) and min(w)>=0 and max(w)>0; r=pattern(Q,N,w); assert r>EPS,'pattern %s: %.4f'%(N,r); m1=min(m1,r)
         for g in(1,-1):
             for z in range(n): seen.add(sum(1<<(g*i+z)%n for i in N))
-    assert Q==2 or len(seen)==(1<<n)-1,'%d patterns missing'%((1<<n)-1-len(seen))      # Q = 2 has no margin: ARGUMENT.md, step 2, does it by hand
+    assert not seen or len(seen)==(1<<n)-1,'%d patterns missing'%((1<<n)-1-len(seen))      # a file may have none: EVEN.md proves part 1 by hand for every even Q. Then they are a second check
     out=[]
-    for kind,lo,hi in(('H',s0,2*math.degrees(math.asin(a/b))),('B',(math.degrees(math.atan(a/b))-s0)/2,math.degrees(math.asin(a/b)))):
+    for kind,lo,hi in(('H',s0,2*math.degrees(math.asin(a/b))),('B',(NEAR-s0)/2,math.degrees(math.asin(a/b)))):
         at=lo+EPS; low=9; k=0
         for l in L[1:]:
             if l[0]!=kind: continue

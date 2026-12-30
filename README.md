@@ -6,21 +6,26 @@ Which convex shapes hold every closed curve of length 1? One argument for all cu
 Given such a condition, the smallest shape of the family is ordinary calculus. The far end of this is Moser's worm problem for closed curves: the smallest convex shape of any kind.
 
 **Where it stands (2026-12-30).** There is an exact condition for a rectangle 1/π wide with one corner cut at 45°: the circle and the doubled segment fit. The proof is `ARGUMENT.md`: a mean over all angles covers every curve
-no longer than the rectangle, and 20 cases, checked in exact fractions, cover the longer ones. It is the least area for one corner cut at 45° and any width.
-**At nearly every other angle the condition fails** (`ANGLES.md`): a circle with a small ripple is shorter and still does not fit. The exceptions are 90° over an even number, and at 45°, 22.5°, 15° and 11.25° the condition is proved exact (`EVEN.md`). 90°/10, 90°/12 and so on are open. 
-**Smaller covers.** 0.107995 (`TILT.md`): a parallelogram with an angle of 85° and one corner cut. 0.108927 (`COVER.md`): one corner cut at 52.76°, a little less deep than the circle allows. The mean is not enough there, but the mean and convexity are. No mathematician has read any of these arguments.
+no longer than the rectangle, and three short inequalities cover the longer ones. It needs no list of cases and no computer. An earlier list of 20 cases is kept as a second check. It is the least area for one corner cut at 45° and any width.
+**At nearly every other angle the condition fails** (`ANGLES.md`): a circle with a small ripple is shorter and still does not fit. The exceptions are 90° over an even number, and for 90°/2 to 90°/14 the condition is proved exact (`EVEN.md`). From 90°/16 on only the long curves are open. 
+**An exact condition for parallelograms, with no tree of cases** (`PARALLELOGRAM.md`): with a strip 1/π wide and an angle from 85.67° to 90°, the circle and the rectangles of perimeter 1 decide. The idea is to follow one dip of the curve's width, where the reason that it does not fit cannot change.
+
+**Smaller covers.** 0.107474 (`TWO.md`): a parallelogram of 85° with two corners cut (0.107287 with a deeper cut and three times the cases). With cuts that are not parallel, **0.107046**, by 72,811 cases. 0.107995 (`TILT.md`): a parallelogram with an angle of 85° and one corner cut. 0.108927 (`COVER.md`): one corner cut at 52.76°, a little less deep than the circle allows. The mean is not enough there, but the mean and convexity are. No mathematician has read any of these arguments.
 
 | Shape | Exact condition | Least area |
 |---|---|---|
 | Triangle (Eggleston 1957) | the circle fits | 0.13162 |
 | Rectangle (Schaer and Wetzel 1972) | the circle and the segment fit | 0.12274 |
+| Parallelogram 1/π wide, 85.67° to 90° (here, `PARALLELOGRAM.md`) | the circle and the rectangles fit | 0.117737 |
 | Rectangle 1/π wide, one corner cut at 45° (here) | the circle and the segment fit | **0.109855** |
 | One corner cut at 52.76° (here, `COVER.md`) | enough, not exact | 0.108927 |
-| Parallelogram of 85°, one corner cut (here, `TILT.md`) | enough, not exact | **0.107995** |
+| Parallelogram of 85°, one corner cut (here, `TILT.md`) | enough, not exact | 0.107995 |
+| Parallelogram of 85°, two parallel cuts (here, `TWO.md`) | enough, not exact | 0.107474 |
+| The same, cuts not parallel (here, `TWO.md`) | enough, not exact | **0.107046** |
 | One corner cut at 45°, Füredi and Wetzel 2011 | enough, not exact | 0.112242 |
 | Two corners cut, Wichiramala 2018 | enough, numerical | 0.110230 |
 
-The sister project `closed-worm-cover` works on bounds by computer. It has a smaller cover, 0.107751, not published, by millions of cases. So the shape here is not the best of all.
+The sister project `closed-worm-cover` works on bounds by computer. It has a smaller cover, 0.107751, not published, by millions of cases. `TWO.md` is now under that. The sister project's estimates go down to about 0.1056, so the shape here is not the best of all.
 
 ## What others have done
 
@@ -31,14 +36,16 @@ Read in full or in the part named:
 - [Grechuk 2019](https://arxiv.org/abs/1905.00333) cites Eggleston 1957 for: a triangle holds all closed unit curves if and only if it holds the circle.
 - [Bezdek and Connelly 1989](https://pi.math.cornell.edu/~connelly/pdf/10.2307_2324841.pdf), [Balitskiy, Mitrofanov and Polyanskii 2026](https://arxiv.org/abs/2603.12495) and [Deng 2026](https://arxiv.org/abs/2611.00569) treat shifts alone. The inequality that a curve without a copy is long is established there.
 
+- [Keller 2026](https://arxiv.org/abs/2609.21968), read in part: open arcs. A tree of cases with weighted support inequalities, the same kind of proof as `TILT.md` and `TWO.md`.
+
 Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over four directions. **Not read:** Chakerian and Klamkin 1973, Schaer and Wetzel 1972, and Eggleston 1957. So "new" is not claimed.
 
 ## Open
 
-1. Is the condition exact at 90°/Q for every even Q? It is proved for Q = 2, 4, 6 and 8. One proof for all even Q is missing.
+1. Is the condition exact at 90°/Q for every even Q? It is proved for Q = 2 to 14. For the curves with no width over b it is proved for every even Q, by hand. For the long curves one proof for small angles is missing.
    At the other angles a third curve is needed. The first ripple that works depends on p/90° as a fraction, so one curve for all angles is not to be expected.
 2. A shape without two pairs of parallel sides. The sister project's numbers suggest that a general pentagon can go to about 0.1067, but then a curve may not be replaced by one with a centre, and the proof grows too fast (`TILT.md`).
-3. A second corner cut. A cut at both ends has two conditions that a half turn swaps, so step 1 of the argument changes.
+3. A reason instead of a list of cases for the covers under 0.1098. The dips of `PARALLELOGRAM.md` may give one: over a stretch of turns where the uncut shape would hold the curve, only the cut can stop it.
 4. That nothing smaller works, over all convex shapes. There is no method for this yet.
 
 ## What happened
@@ -52,8 +59,11 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 |---|---|
 | Step 2 on random numbers, `checks.py` | The least sum is positive. With a planted wrong weight it is negative |
 | The 20 cases, `certificate.py check cases.txt` | Accepted, least length 1.002420 |
-| Four angles, `even.py even/*.txt` | Accepted, least length 1.0003 |
+| Seven angles, `even.py even/*.txt` | Accepted, least length 1.0001 |
 | The cover 0.108927, `cover.py cover.txt` | Accepted, 386 leaves for the mean, least length 1.0003 for the long curves |
+| The parallelogram's conditions and 301 rectangles, `parallelogram.py` | Hold at 8,681 angles |
+| The cover 0.107474, `two.py two.gz` and `two_second.py` | Accepted, 6,750 leaves |
+| Planted faults, `two_faults.py` | All refused |
 | The cover 0.107995, `tilt.py tilt.gz` | Accepted, 8,292 leaves, least mean 1.0000022 |
 | Planted faults, `tilt_faults.py` | All refused |
 | Planted faults, `cover_faults.py` | All 12 refused |
@@ -87,6 +97,7 @@ python3 checks.py && python3 certificate.py check cases.txt && python3 faults.py
 python3 even.py even/*.txt && python3 even_faults.py     # EVEN.md, seconds
 python3 cover.py cover.txt && python3 cover_faults.py     # COVER.md, seconds
 python3 tilt.py tilt.gz && python3 tilt_faults.py     # TILT.md, seconds
+python3 two.py two.gz && python3 two_second.py two.gz && python3 two_faults.py     # TWO.md, seconds
 cd search && cargo build --release; A="0.318309886184 0.385588921448"; L=0.160509842427
 OUT=/tmp/raw target/release/slices 1.002 5 $A $L 4 34 90 && python3 ../certificate.py make /tmp/raw ../cases.txt      # writes the cases again
 target/release/attack $A $L 700 1 2; target/release/slope $A 0.18141 260 1 4 0.15222

@@ -39,7 +39,8 @@ In each of the 8,292 leaves, `tilt.gz` has weights for these inequalities. They 
 
 ## The limit of this family (floating point, not a proof)
 
-- **Without a cut**, the curve that decides w₂ is a thin rectangle at first (87°), and then one with rounded ends. It takes over from the segment as soon as the sides tilt.
+- **Without a cut**, `PARALLELOGRAM.md` has the exact answer down to 85.67°: a rectangle decides w₂. The segment decides down to 89.128°. An earlier version of this file said that a thin rectangle takes over as soon as the sides tilt. That was wrong, and came from a grid of angles that was too coarse.
 - A wider first strip does not help. At 1.01/π the area is larger by 0.0005.
 - With less allowance the tree gives back curves with no copy. At 85° and 50° that is at an area of about 0.1079. So one straight cut on a parallelogram does not reach the sister project's 0.10775.
+- **The best angles found** are near 86.25° and 50.625° (96 places). There `tilt_tree.py 96 46 27 .3706 .00125` gives a tree of 11,004 leaves for the area 0.107943, and `tilt.py` accepts it. The file is not kept, as the gain is only 0.00005. With w₂ = 0.3704 and 0.00118 a curve of length 0.99999 is left.
 - **A general pentagon** with sides near the sister project's was tried with the same kind of tree and no centre. It closed at 0.1134 with 2,587 leaves, and did not finish in a minute at 0.1122. The number of leaves grows too fast to reach 0.108.
