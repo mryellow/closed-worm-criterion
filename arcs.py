@@ -1,5 +1,7 @@
-"""arcs.py <p deg> [grid deg] [dip lo] [dip hi]: ARCS.md. The worst curve with one dip for the cut of DIPS.md, by a linear program,
+"""arcs.py <p deg> [grid deg] [dip lo] [dip hi] [ends]: ARCS.md. The worst curve with one dip for the cut of DIPS.md, by a linear program,
 and the pieces of that curve. Needs numpy and scipy. Numerical: nothing here is a proof.
+With "ends", f >= 0 is asked at the two end turns of the dip too. Without it there is a gap of one step of the grid at each end,
+where neither f >= 0 nor T is asked, and the program acts as if the dip were about 0.3 degrees longer (ARCS.md).
 
 K has a centre and is a sum of segments, one for each direction of the grid. L[j] is the part of the length of K that the
 segment j gives, so h(v) = sum of L[j] |cos(v - u[j])| / 4, and the sum of L is the length. The segment j makes two straight
@@ -12,21 +14,23 @@ def setup(pdeg, grid):
     return dict(p=p, C=math.cos(p), S=math.sin(p), n=n, d=pi/n, us=np.arange(n)*pi/n)
 def hrows(G, vs): return np.abs(np.cos(np.asarray(vs)[:, None] - G['us'][None, :]))/4          # h(v) = row . L
 def trows(G, vs, g): return G['C']*hrows(G, vs) + G['S']*hrows(G, vs + pi/2) + hrows(G, vs + g*G['p'])   # T + c(1 + C + S)
-def solve(G, sdeg):
+def solve(G, sdeg, ends=False):
     """The greatest z for which some K of length 1 has: T with both signs on the dip, f >= 0 off it, no width over b.
-    The dip is sdeg long with its middle at the turn 0. Turns are those of the grid."""
-    us, n = G['us'], G['n']; x = (us + pi/2) % pi - pi/2; din = np.abs(x) <= math.radians(sdeg)/2 + 1e-12
+    The dip is sdeg long with its middle at the turn 0. Turns are those of the grid. With ends, f >= 0 at the end turns too."""
+    us, n = G['us'], G['n']; x = (us + pi/2) % pi - pi/2; half = math.radians(sdeg)/2; din = np.abs(x) <= half + 1e-12
+    off = np.abs(x) >= half - 1e-12 if ends else ~din
     A = [np.c_[-trows(G, us[din], g), np.ones(din.sum())] for g in (1, -1)]; ub = [np.full(din.sum(), -c*(1 + G['C'] + G['S']))]*2
-    A += [np.c_[-hrows(G, us[~din]), np.zeros((~din).sum())], np.c_[hrows(G, us), np.zeros(n)]]; ub += [np.full((~din).sum(), -c), np.full(n, b/2)]
+    A += [np.c_[-hrows(G, us[off]), np.zeros(off.sum())], np.c_[hrows(G, us), np.zeros(n)]]; ub += [np.full(off.sum(), -c), np.full(n, b/2)]
     R = linprog(np.r_[np.zeros(n), -1.], A_ub=np.vstack(A), b_ub=np.concatenate(ub), A_eq=[np.r_[np.ones(n), 0.]], b_eq=[1.],
                 bounds=[(0, None)]*n + [(None, None)], method="highs")
     return (R.x[-1], R.x[:-1]) if R.status == 0 else (None, None)
-def best(G, lo, hi):
+def best(G, lo, hi, ends=False):
     out = None
     for step in (2., .5):
         for s in np.arange(lo, hi + 1e-9, step):
-            z, L = solve(G, s)
+            z, L = solve(G, s, ends)
             if z is not None and (out is None or z > out[0]): out = (z, s, L)
+        if lo == hi: break                                           # one dip was asked for
         lo, hi = out[1] - 1.5, out[1] + 1.5
     return out
 def true_z(G, L, m=36000):
@@ -85,8 +89,8 @@ if __name__ == "__main__":
     pdeg = float(sys.argv[1]); grid = float(sys.argv[2]) if len(sys.argv) > 2 else .5
     lo, hi = (float(sys.argv[3]), float(sys.argv[4])) if len(sys.argv) > 4 else (40., 84.)
     if abs(pdeg/grid - round(pdeg/grid)) > 1e-9 or abs(90/grid - round(90/grid)) > 1e-9: raise SystemExit("p and 90 must be whole numbers of the grid")
-    G = setup(pdeg, grid); z, s, L = best(G, lo, hi); t = c*(1 + G['C'] + G['S']) + z; tz, fmin, hmax = true_z(G, L)
-    print("p %g, grid %g: the best dip is %.1f long. z on the grid %.5f. On 36,000 turns the curve has no copy for z under %.5f" % (pdeg, grid, s, z, tz))
+    G = setup(pdeg, grid); z, s, L = best(G, lo, hi, 'ends' in sys.argv[5:]); t = c*(1 + G['C'] + G['S']) + z; tz, fmin, hmax = true_z(G, L)
+    print("p %g, grid %g: the best dip is %.1f long. z on the grid %.6f. On 36,000 turns the curve has no copy for z under %.6f" % (pdeg, grid, s, z, tz))
     print("least f %.5f, greatest h %.5f (b/2 = %.5f), length %.6f" % (fmin, hmax, b/2, L.sum()))
     print("t/C %.4f, t/S %.4f, t %.4f" % (t/G['C'], t/G['S'], t))
     for g, nm in ((1, '+'), (-1, '-')):

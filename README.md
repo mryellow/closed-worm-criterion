@@ -9,7 +9,7 @@ Given such a condition, the smallest shape of the family is ordinary calculus. T
 no longer than the rectangle, and three short inequalities cover the longer ones. It needs no list of cases and no computer. An earlier list of 20 cases is kept as a second check. It is the least area for one corner cut at 45° and any width.
 **At nearly every other angle the condition fails** (`ANGLES.md`): a circle with a small ripple is shorter and still does not fit. The exceptions are 90° over an even number, and there it is exact, for every even number (`EVEN.md`, `LONG.md`). **So for a cut angle under 70.2° the question has a full answer.** For the angles other than 45° one step is a table of 17 sets of weights, checked by computer.
 **An exact condition for parallelograms, with no tree of cases** (`PARALLELOGRAM.md`): with a strip 1/π wide and an angle from 85.67° to 90°, the circle and the rectangles of perimeter 1 decide. The idea is to follow one dip of the curve's width, where the reason that it does not fit cannot change.
-**A law for the curve that decides** (`ARCS.md`): where the cut blocks a curve with no room to spare over a stretch of turns, the radius of curvature of the curve is fixed by the cut. This step is by hand. By numbers, the worst curves with one dip at cuts of 53° to 60° are made of circle arcs of two known radii, corners and a few straight sides. No area comes from it yet.
+**A law for the curve that decides** (`ARCS.md`): where the cut blocks a curve with no room to spare over a stretch of turns, the radius of curvature of the curve is fixed by the cut. This step is by hand. By numbers, the worst curves with one dip at cuts of 53° to 60° are made of circle arcs of two known radii, corners and a few straight sides. **For cuts from 54.81° to 59.15° that curve is solved:** its seven numbers are closed forms in two unknowns, and the allowance z(p) that it forces is the greatest value of a function of one unknown (`seven.py`, no grid). At 56° no cover of the kind of `DIPS.md` has an area under 0.109238, and `DIPS.md` proves 0.109528. No new cover comes from it.
 
 ![Six convex shapes that hold every closed curve of length 1. Nothing cut 0.12274, one corner at 45° 0.109855, sides at 86° with one corner cut 0.108078, two parallel cuts 0.107496, two cuts not parallel 0.107046, sides at 87.5° with two deeper parallel cuts 0.106901.](figures/covers.svg)
 
@@ -70,7 +70,7 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 
 1. Which curves decide at the other cut angles?
    A third curve is needed. The first ripple that works depends on p/90° as a fraction, so one curve for all angles is not to be expected.
-   For cuts of 53° to 60°, `ARCS.md` gives the form of that curve, by numbers: circle arcs of radius t/C and t/S and a few straight sides. Its seven numbers are not found in closed form.
+   For cuts of 53° to 60°, `ARCS.md` gives the form of that curve, by numbers: circle arcs of radius t/C and t/S and a few straight sides. From 54.81° to 59.15° its seven numbers are solved, and they give z(p) for one dip. It is not known that a curve with more dips needs no more.
 2. A shape without two pairs of parallel sides. The sister project's numbers suggest that a general pentagon can go to about 0.1067, but then a curve may not be replaced by one with a centre, and the proof grows too fast (`TILT.md`).
 3. A reason instead of a list of cases for the covers under 0.1078. `DIPS.md`, `TDIPS.md`, `TWODIPS.md` and `SHIFTS.md` do it down to 0.107496. `SECOND_DIP.md` goes to 0.106901 with the same reason and short trees of cases. `PAIRS.md` shows that near these shapes the circle alone does not decide.
 4. That nothing smaller works, over all convex shapes. There is no method for this yet.
@@ -115,6 +115,7 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 | The cover 0.107995, `tilt.py tilt.gz` | Accepted, 8,292 leaves, least mean 1.0000022 |
 | Planted faults, `tilt_faults.py` | All refused |
 | The worst curve with one dip at cuts of 53° to 60°, `arcs.py` | Numerical. Every arc has radius t/C or t/S, to four places |
+| That curve from its equations at 12 cut angles, `seven.py` | Numerical. All 11 conditions of the curve and of its weights hold, the worst by 3·10⁻¹⁵. The grid program agrees to 10⁻⁶ at six dips |
 | Planted faults, `cover_faults.py` | All 12 refused |
 | Planted faults, `even_faults.py` | All 8 refused |
 | Planted faults, `faults.py` | All 10 refused. The lemma holds on 20,000 random curves, with least ratio 1.000000 |
@@ -155,6 +156,7 @@ python3 cover.py cover.txt && python3 cover_faults.py     # COVER.md, seconds
 python3 tilt.py tilt.gz && python3 tilt_faults.py     # TILT.md, seconds
 python3 pairs.py     # PAIRS.md, half a minute, needs scipy
 python3 arcs.py 56 .25 60.5 62.5     # ARCS.md, three minutes, needs scipy. Arguments: cut angle, grid, shortest and longest dip
+python3 seven.py && python3 seven.py 56 dip 62 && python3 arcs.py 56 .25 62 62 ends     # ARCS.md, the seven numbers, and one dip both ways: 20 seconds and a minute
 python3 two.py two.gz && python3 two_second.py two.gz && python3 two_faults.py     # TWO.md, seconds
 python3 figures.py     # draws the figures again, ten seconds, needs scipy
 cd search && cargo build --release; A="0.318309886184 0.385588921448"; L=0.160509842427
