@@ -37,7 +37,7 @@ no longer than the rectangle, and three short inequalities cover the longer ones
 
 The sister project `closed-worm-cover` works on bounds by computer. It has a smaller cover, 0.107751, not published, by millions of cases. `TWO.md` is now under that. The sister project's estimates go down to about 0.1056, so the shape here is not the best of all.
 
-## The idea in two pictures
+## The idea in three pictures
 
 ![The shape of area 0.107496 with the circle, the doubled segment, a thin rectangle and a fat parallelogram inside it](figures/curves.svg)
 
@@ -47,6 +47,10 @@ The sister project `closed-worm-cover` works on bounds by computer. It has a sma
 
 *Why a curve that does not fit is too long. Outside the dip the curve is wider than the strip 1/π. In the dip it is narrow enough, so something else must stop it at every turn, as it is and mirrored. For a curve 1 long the grey and the orange area are equal.
 There is not enough grey to block the whole dip. This parallelogram manages it, but only at 1.0066 or longer.*
+
+![A rectangle that is stopped all through the first dip of its width, and fits in the second dip](figures/second_dip.svg)
+
+*Why one dip is not always enough. This rectangle is 1 long, and in the shape of `SECOND_DIP.md` the cuts stop it all through its first dip. But it has a second dip, and there it fits. The proof of 0.107496 only looked in one dip and got stuck near such curves. With questions outside that dip, the area went to 0.106901.*
 
 ## What others have done
 

@@ -81,4 +81,28 @@ def dip():
                 u=j
     y=base+16+2*34+6; B+=[text(x0,y+18,"0°",13,SOFT),text((x0+x1)/2,y+18,"90°",13,SOFT),text(x1,y+18,"180°",13,SOFT),text((x0+x1)/2,y+38,"turn of the curve",13,SOFT)]
     save('dip',900,int(y+52),'The width of a curve that does not fit, and what stops it at each turn',B)
-if __name__=="__main__": covers(); curves(); dip()
+def second_dip():
+    """a rectangle of perimeter 1: blocked at each turn of its first dip, and it fits in the second"""
+    p,q=.272,.228; K=np.array([[p,q],[-p,q],[-p,-q],[p,-q]])/2; w2=.373836; C=consts(87.5,49,w2,.002,.038); th,ph,al,be,t1,t2,a3=(C[n] for n in('th','ph','al','be','t1','t2','a3')); N=3600; X=pi/4+np.arange(N+1)*pi/N
+    h=lambda x:(p*abs(np.cos(x))+q*abs(np.sin(x)))/2; w=lambda x:2*h(x); W=w(X)-a; B=[(al*w(X)+be*w(X+th)+w(X+ph)-2*t1)/2,w(X+th)-w2,w(X+ph)-a3,al*h(X)+be*h(X+th)+h(X+ph)-t2]      # h has a centre and the rectangle is its own mirror image
+    k=np.array(['W' if W[i]>0 else next((n for n,b in zip('THVS',B) if b[i]>0),'fits') for i in range(N+1)]); e=np.flatnonzero(np.diff(np.r_[0,(W<=0).astype(int),0])); D=list(zip(e[::2],e[1::2])); assert len(D)==2 and 'fits' not in k[D[0][0]:D[0][1]] and 'fits' in k[D[1][0]:D[1][1]],'the picture would be wrong'
+    x0,x1,y0,ys=70,600,110,900; px=lambda i:x0+(x1-x0)*i/N; o=[text(x0,26,"Width of a rectangle 0.272 × 0.228 as it turns, 1 long",15,INK,'start',600)]; pts=lambda u,v:' '.join("%.1f,%.1f"%(px(i),y0-ys*W[i]) for i in range(u,v+1,6))
+    cuts=[0,D[0][0],D[0][1],D[1][0],D[1][1],N]
+    for j,(u,v) in enumerate(zip(cuts,cuts[1:])): o.append("<polygon points='%.1f,%d %s %.1f,%d' fill='%s' fill-opacity='.35'/>"%(px(u),y0,pts(u,v),px(v),y0,(GREY,ORANGE,GREY,ORANGE,GREY)[j]))
+    o+=["<polyline points='%s' fill='none' stroke='%s' stroke-width='2'/>"%(pts(0,N),INK),line(x0,y0,x1,y0,SOFT),text(x0-8,y0+4,"1/π",13,SOFT,'end')]
+    for (u,v),nm in zip(D,("first dip, %.0f°","second dip, %.0f°")): o.append(text((px(u)+px(v))/2,60,nm%((v-u)*180/N),14))
+    base=int(y0-ys*W.min())+36; o.append(text(x0,base,"What stops it in the dips",15,INK,'start',600)); y=base+30; col={'T':BLUE,'V':ORANGE,'H':AQUA,'S':GREY}
+    for u,v in D:
+        s=u
+        for j in range(u+1,v+1):
+            if j==v or k[j]!=k[s]:
+                l,m=px(s)+1,px(j)-1; print('second dip figure:',k[s],round((j-s)*180/N,1),'deg'); fit_=k[s]=='fits'
+                o.append("<rect x='%.1f' y='%.1f' width='%.1f' height='24' rx='4' fill='%s' fill-opacity='%s' stroke='%s' stroke-width='%s'/>"%(l,y,m-l,FACE if fit_ else col[k[s]],1 if fit_ else .35,INK if fit_ else col[k[s]],2 if fit_ else 1))
+                if fit_: o.append(text((l+m)/2,y-7,"it fits",14,INK,w=600))
+                s=j
+    X0=x0; y+=48
+    for n,t,wd in(('T','first cut',95),('V','both cuts',100),('H','height',80)):
+        if n in k: o+=["<rect x='%d' y='%d' width='14' height='14' rx='3' fill='%s' fill-opacity='.35' stroke='%s'/>"%(X0,y,col[n],col[n]),text(X0+20,y+12,t,13,SOFT,'start')]; X0+=wd
+    P_=shapes()[5][4]; room,x,g,put=fit(K,P_); assert room>.004 and (W[int(round(((-x-pi/4)%pi)*N/pi))]<0); mid=(np.min(P_,0)+np.max(P_,0))/2; sc=560; at=(765-sc*mid[0],150+sc*mid[1]); o+=[poly(P_,at,sc,fill=PALE,stroke=BLUE,stroke_width=2,stroke_linejoin='round'),poly(put,at,sc,fill=ORANGE,fill_opacity=.18,stroke=ORANGE,stroke_width=2.5,stroke_linejoin='round'),text(765,280,"in its second dip, with room to spare",13,SOFT)]
+    save('second_dip',900,max(y+30,300),'A rectangle that is stopped all through one dip of its width, and fits in the other',o); print('room',round(room,4))
+if __name__=="__main__": covers(); curves(); dip(); second_dip()
