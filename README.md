@@ -10,7 +10,7 @@ no longer than the rectangle, and three short inequalities cover the longer ones
 **At nearly every other angle the condition fails** (`ANGLES.md`): a circle with a small ripple is shorter and still does not fit. The exceptions are 90° over an even number, and there it is exact, for every even number (`EVEN.md`, `LONG.md`). **So for a cut angle under 70.2° the question has a full answer.** For the angles other than 45° one step is a table of 17 sets of weights, checked by computer.
 **An exact condition for parallelograms, with no tree of cases** (`PARALLELOGRAM.md`): with a strip 1/π wide and an angle from 85.67° to 90°, the circle and the rectangles of perimeter 1 decide. The idea is to follow one dip of the curve's width, where the reason that it does not fit cannot change.
 
-**Smaller covers.** 0.107474 (`TWO.md`): a parallelogram of 85° with two corners cut (0.107287 with a deeper cut and three times the cases). With cuts that are not parallel, **0.107046**, by 72,811 cases. 0.107995 (`TILT.md`): a parallelogram with an angle of 85° and one corner cut. 0.108927 (`COVER.md`): one corner cut at 52.76°, a little less deep than the circle allows. The mean is not enough there, but the mean and convexity are. No mathematician has read any of these arguments.
+**Smaller covers.** 0.107474 (`TWO.md`): a parallelogram of 85° with two corners cut (0.107287 with a deeper cut and three times the cases). With cuts that are not parallel, **0.107046**, by 72,811 cases. 0.107995 (`TILT.md`): a parallelogram with an angle of 85° and one corner cut. **0.109528 (`DIPS.md`): one corner cut at 56°, by a reason and not a tree of cases.** A short dip of the width pays for itself, and a long one makes the curve too long. That is three closed forms and two checks in one unknown. **With sides tilted to 86° the same idea gives 0.108437** (`TDIPS.md`), still with no tree of cases: ten tables in one unknown. A better step for short dips brings one cut to **0.108078** (`DEPTH.md`). A second, parallel cut brings it to 0.107874 (`TWODIPS.md`), again with no tree, but with larger tables. **One better choice of dip then brings it to 0.107496** (`SHIFTS.md`). 0.108927 (`COVER.md`): one corner cut at 52.76°, a little less deep than the circle allows. The mean is not enough there, but the mean and convexity are. No mathematician has read any of these arguments.
 
 | Shape | Exact condition | Least area |
 |---|---|---|
@@ -18,7 +18,12 @@ no longer than the rectangle, and three short inequalities cover the longer ones
 | Rectangle (Schaer and Wetzel 1972) | the circle and the segment fit | 0.12274 |
 | Parallelogram 1/π wide, 85.67° to 90° (here, `PARALLELOGRAM.md`) | the circle and the rectangles fit | 0.117737 |
 | Rectangle 1/π wide, one corner cut at 45° (here) | the circle and the segment fit | **0.109855** |
+| One corner cut at 56° (here, `DIPS.md`), no tree of cases | enough, not exact | 0.109528 |
 | One corner cut at 52.76° (here, `COVER.md`) | enough, not exact | 0.108927 |
+| Parallelogram of 86°, one corner cut (here, `TDIPS.md`), no tree of cases | enough, not exact | 0.108437 |
+| The same, with a better step for short dips (here, `DEPTH.md`), no tree of cases | enough, not exact | 0.108078 |
+| Parallelogram of 86°, two parallel cuts (here, `TWODIPS.md`), no tree of cases | enough, not exact | 0.107874 |
+| The same, with a better choice of dip (here, `SHIFTS.md`), no tree of cases | enough, not exact | **0.107496** |
 | Parallelogram of 85°, one corner cut (here, `TILT.md`) | enough, not exact | 0.107995 |
 | Parallelogram of 85°, two parallel cuts (here, `TWO.md`) | enough, not exact | 0.107474 |
 | The same, cuts not parallel (here, `TWO.md`) | enough, not exact | **0.107046** |
@@ -45,7 +50,7 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 1. Which curves decide at the other cut angles?
    A third curve is needed. The first ripple that works depends on p/90° as a fraction, so one curve for all angles is not to be expected.
 2. A shape without two pairs of parallel sides. The sister project's numbers suggest that a general pentagon can go to about 0.1067, but then a curve may not be replaced by one with a centre, and the proof grows too fast (`TILT.md`).
-3. A reason instead of a list of cases for the covers under 0.1098. `PAIRS.md` shows why this is hard: near those shapes a rippled circle always got in the way, at every pair of angles tried, so the circle does not decide there. The dips of `PARALLELOGRAM.md` may give one: over a stretch of turns where the uncut shape would hold the curve, only the cut can stop it.
+3. A reason instead of a list of cases for the covers under 0.1078. `DIPS.md`, `TDIPS.md`, `TWODIPS.md` and `SHIFTS.md` do it down to 0.107496. Under 0.107046 the tables seem to need five unknowns (`SHIFTS.md`). `PAIRS.md` shows that near these shapes the circle alone does not decide.
 4. That nothing smaller works, over all convex shapes. There is no method for this yet.
 
 ## What happened
@@ -63,6 +68,21 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 | The same by separate code at 29,670 points, `long_second.py long.txt .15` | Holds, least length 1.0010 |
 | Planted faults, `long_faults.py long.txt` | All 26 refused |
 | The older proof at seven angles, `even.py even/*.txt` | Accepted, least length 1.0001 |
+| The cover 0.109528 and four more, `dips.py dips/*.txt` | Accepted, least length 1.0008 |
+| The same by separate code, `dips_second.py <table>` | Agrees on all five |
+| Planted faults, `dips_faults.py <table>` | All refused |
+| The covers 0.108437 and 0.108500, `tdips.py tdips/*.txt` | Accepted, least length 1.0006 |
+| The same by separate code, `tdips_second.py <table> .1` | Agrees on both |
+| Planted faults, `tdips_faults.py <table>` | All 118 and 116 refused |
+| The covers 0.108078 and 0.108140, `depth.py depth/*.txt` | Accepted |
+| The same by separate code, `depth_second.py <table>` | Agrees on both |
+| Planted faults, `depth_faults.py <table>` | All 212 and 248 refused |
+| The cover 0.107874, `twodips.py twodips/22.txt` | Accepted, 2,324 rows |
+| The same by separate code, `twodips_second.py twodips/22.txt` | Agrees at 38,516 points, least length 1.0005 |
+| Planted faults, `twodips_faults.py twodips/22.txt` | All 196 refused |
+| The cover 0.107496, `shifts.py shifts/25.txt` | Accepted, 31 tables, 3,185 rows |
+| The same by separate code, `shifts_second.py shifts/25.txt` | Agrees at 26,261 points, least length 1.0006 |
+| Planted faults, `shifts_faults.py shifts/25.txt` | All 457 refused |
 | The cover 0.108927, `cover.py cover.txt` | Accepted, 386 leaves for the mean, least length 1.0003 for the long curves |
 | The parallelogram's conditions and 301 rectangles, `parallelogram.py` | Hold at 8,681 angles |
 | The cover 0.107474, `two.py two.gz` and `two_second.py` | Accepted, 6,750 leaves |
@@ -99,6 +119,11 @@ They are small, so the failures are too: 0.0000001 to 0.000015. The worst curves
 python3 checks.py && python3 certificate.py check cases.txt && python3 faults.py     # the proof's checks, seconds
 python3 long.py long.txt && python3 long_second.py long.txt .15 && python3 long_faults.py long.txt     # LONG.md, a minute
 python3 even.py even/*.txt && python3 even_faults.py     # EVEN.md, the older proof, seconds
+python3 dips.py dips/*.txt && python3 dips_second.py dips/56deep.txt && python3 dips_faults.py dips/56deep.txt     # DIPS.md, a minute
+python3 tdips.py tdips/*.txt && python3 tdips_second.py tdips/57.txt .1 && python3 tdips_faults.py tdips/57.txt .02     # TDIPS.md, three minutes
+python3 depth.py depth/*.txt && python3 depth_second.py depth/35.txt && python3 depth_faults.py depth/35.txt     # DEPTH.md, two minutes
+python3 twodips.py twodips/22.txt && python3 twodips_second.py twodips/22.txt && python3 twodips_faults.py twodips/22.txt     # TWODIPS.md, two minutes
+python3 shifts.py shifts/25.txt && python3 shifts_second.py shifts/25.txt && python3 shifts_faults.py shifts/25.txt     # SHIFTS.md, eight minutes
 python3 cover.py cover.txt && python3 cover_faults.py     # COVER.md, seconds
 python3 tilt.py tilt.gz && python3 tilt_faults.py     # TILT.md, seconds
 python3 pairs.py     # PAIRS.md, half a minute, needs scipy
