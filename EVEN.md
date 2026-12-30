@@ -1,10 +1,10 @@
-# The condition is exact at 90°/Q for Q = 2, 4, ..., 14
+# The condition is exact at 90°/Q for every even Q
 
 No mathematician has read this. It uses the words of `ARGUMENT.md` and `ANGLES.md`: c = 1/(2π), a = 1/π, b = √(1/4 − 1/π²), so a² + b² = 1/4. The cut's normal is at p from the short side.
 
-**Theorem.** Let p = 90°/Q with Q = 2, 4, 6, 8, 10, 12 or 14. Cut one corner of a × b at the angle p, as deep as the circle allows. The shape holds a congruent copy of every closed curve of length 1. So with this p, the shape for any depth of the cut holds all of them exactly when it holds the circle.
+**Theorem.** Let p = 90°/Q with Q even. Cut one corner of a × b at the angle p, as deep as the circle allows. The shape holds a congruent copy of every closed curve of length 1. So with this p, the shape for any depth of the cut holds all of them exactly when it holds the circle.
 
-At every other angle under 70.2° this is false, except perhaps at 90°/16, 90°/18 and so on (`ANGLES.md`). Part 1 below holds for every even Q. Only part 2 is missing for those.
+At every other angle under 70.2° this is false (`ANGLES.md`). **So for a cut angle under 70.2°, the circle and the segment decide exactly when the angle is 90° over an even number.**
 
 **Set-up.** Suppose that K, of length 1, has no copy. As in `ARGUMENT.md`, K may be taken convex and with a centre, and at each angle x one of these holds. Write g(x) for the half width at x, and g(x + 90°) for the half height.
 
@@ -41,6 +41,15 @@ For odd Q the opposite of a place in a chain is of the other kind, so the step t
 
 ## Part 2: some width of K is over b
 
+- **Q = 2:** `ARGUMENT.md`, step 3, by hand.
+- **Q ≥ 4:** `LONG.md`, for every cut angle up to 22.5° at once, even or odd. The reason: where a cut at a small angle stops K, a weaker form of the same condition holds at every larger angle. So one short check, in which the cut angle does not occur, serves all of them.
+
+Each gives |K| > 1, a contradiction. ∎
+
+## An older proof of part 2, for Q = 2 to 14
+
+It is not needed now, and is kept as a second check.
+
 Let D be a point of K farthest from the centre, so |D| > b/2. Measure x so that D is upright at x = 0. By the diagonal, g(0) < c. Turn K each way from there:
 
 - Let B > 0 be the first angle where the width is exactly a, and −A the first one the other way. As D lies in the box, sin B and sin A are under a/b, so A, B < 55.65°.
@@ -76,6 +85,4 @@ Each is a contradiction. ∎
 
 **What the check does.** `even.py` tests each set on steps of 0.05° in s, and adds the most that the sum can change within a step. It uses double precision and a margin of 1e-9, not exact fractions. `even_faults.py` plants eight faults, and all are refused.
 
-At 45° `ARGUMENT.md` now has a proof of this part by hand.
-
-**Open.** Part 2 for Q = 16 and more. The slack goes to 0 with p, and these three cases are not enough from about 5° down. On a grid with all four positions at once nothing failed at 5° and 2°. With it, the condition would be exact at an angle under 70.2° exactly when that angle is 90° over an even number.
+**What is not by hand.** For Q ≥ 4 the last step of `LONG.md` is a list of 132 cells, checked in double precision. The rest is by hand. At 45° everything is.

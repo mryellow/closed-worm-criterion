@@ -6,7 +6,7 @@ No mathematician has read this. It uses the words and signs of `ARGUMENT.md`: c 
 
 **Theorem.** Let 0 < p < 70.2°. If p is not 90°/Q with Q even, some closed curve of length 1 has no copy in this shape. The curve can be as near to the circle as we like.
 
-So the test "the circle and the segment fit" can be exact only at 45°, 22.5°, 15°, 11.25° and so on. For Q = 2 to 14 it is, by `EVEN.md`. From Q = 16 on it is open.
+So the test "the circle and the segment fit" can be exact only at 45°, 22.5°, 15°, 11.25° and so on. There it is, for every even Q, by `EVEN.md`. That settles every angle under 70.2°.
 
 **Set-up.** Let K have a centre and h = c(1 + εF), where F(x + 180°) = F(x). As in `ARGUMENT.md`, no copy of K fits if at each angle x one of these holds:
 
