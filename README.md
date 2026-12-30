@@ -10,6 +10,10 @@ no longer than the rectangle, and three short inequalities cover the longer ones
 **At nearly every other angle the condition fails** (`ANGLES.md`): a circle with a small ripple is shorter and still does not fit. The exceptions are 90° over an even number, and there it is exact, for every even number (`EVEN.md`, `LONG.md`). **So for a cut angle under 70.2° the question has a full answer.** For the angles other than 45° one step is a table of 17 sets of weights, checked by computer.
 **An exact condition for parallelograms, with no tree of cases** (`PARALLELOGRAM.md`): with a strip 1/π wide and an angle from 85.67° to 90°, the circle and the rectangles of perimeter 1 decide. The idea is to follow one dip of the curve's width, where the reason that it does not fit cannot change.
 
+![Six convex shapes that hold every closed curve of length 1. Nothing cut 0.12274, one corner at 45° 0.109855, one corner at 56° 0.109528, sides at 86° with one corner cut 0.108078, two parallel cuts 0.107496, two cuts not parallel 0.107046.](figures/covers.svg)
+
+*Six of the shapes, all to one scale. Orange is what is cut away from the rectangle or the parallelogram.*
+
 **Smaller covers.** 0.107474 (`TWO.md`): a parallelogram of 85° with two corners cut (0.107287 with a deeper cut and three times the cases). With cuts that are not parallel, **0.107046**, by 72,811 cases. 0.107995 (`TILT.md`): a parallelogram with an angle of 85° and one corner cut. **0.109528 (`DIPS.md`): one corner cut at 56°, by a reason and not a tree of cases.** A short dip of the width pays for itself, and a long one makes the curve too long. That is three closed forms and two checks in one unknown. **With sides tilted to 86° the same idea gives 0.108437** (`TDIPS.md`), still with no tree of cases: ten tables in one unknown. A better step for short dips brings one cut to **0.108078** (`DEPTH.md`). A second, parallel cut brings it to 0.107874 (`TWODIPS.md`), again with no tree, but with larger tables. **One better choice of dip then brings it to 0.107496** (`SHIFTS.md`). 0.108927 (`COVER.md`): one corner cut at 52.76°, a little less deep than the circle allows. The mean is not enough there, but the mean and convexity are. No mathematician has read any of these arguments.
 
 | Shape | Exact condition | Least area |
@@ -31,6 +35,17 @@ no longer than the rectangle, and three short inequalities cover the longer ones
 | Two corners cut, Wichiramala 2018 | enough, numerical | 0.110230 |
 
 The sister project `closed-worm-cover` works on bounds by computer. It has a smaller cover, 0.107751, not published, by millions of cases. `TWO.md` is now under that. The sister project's estimates go down to about 0.1056, so the shape here is not the best of all.
+
+## The idea in two pictures
+
+![The shape of area 0.107496 with the circle, the doubled segment, a thin rectangle and a fat parallelogram inside it](figures/curves.svg)
+
+*Each of these four curves is 1 long, and the shape of `SHIFTS.md` holds each one. Turning and mirroring are allowed. The circle and the thin rectangle touch it with no room to spare.*
+
+![The width of a curve that does not fit, as it turns, and what stops it in the dip](figures/dip.svg)
+
+*Why a curve that does not fit is too long. Outside the dip the curve is wider than the strip 1/π. In the dip it is narrow enough, so something else must stop it at every turn, as it is and mirrored. For a curve 1 long the grey and the orange area are equal.
+There is not enough grey to block the whole dip. This parallelogram manages it, but only at 1.0066 or longer.*
 
 ## What others have done
 
@@ -128,6 +143,7 @@ python3 cover.py cover.txt && python3 cover_faults.py     # COVER.md, seconds
 python3 tilt.py tilt.gz && python3 tilt_faults.py     # TILT.md, seconds
 python3 pairs.py     # PAIRS.md, half a minute, needs scipy
 python3 two.py two.gz && python3 two_second.py two.gz && python3 two_faults.py     # TWO.md, seconds
+python3 figures.py     # draws the figures again, ten seconds, needs scipy
 cd search && cargo build --release; A="0.318309886184 0.385588921448"; L=0.160509842427
 OUT=/tmp/raw target/release/slices 1.002 5 $A $L 4 34 90 && python3 ../certificate.py make /tmp/raw ../cases.txt      # writes the cases again
 target/release/attack $A $L 700 1 2; target/release/slope $A 0.18141 260 1 4 0.15222
