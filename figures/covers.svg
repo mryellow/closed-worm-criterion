@@ -11,24 +11,24 @@
 <text x='450.0' y='132.0' font-size='20' fill='#191919' text-anchor='middle' font-weight='600'>0.109855</text>
 <text x='450.0' y='152.0' font-size='13' fill='#666666' text-anchor='middle' font-weight='400'>exact</text>
 <text x='450.0' y='266.0' font-size='15' fill='#191919' text-anchor='middle' font-weight='400'>One corner, at 45°</text>
-<polygon points='660.87,237.96 839.13,237.96 839.13,22.04 660.87,22.04' fill='#fde3d5' stroke='#f47230' stroke-width='1.5' stroke-dasharray='4 4' stroke-linejoin='round'/>
-<polygon points='660.87,237.96 839.13,237.96 839.13,96.79 728.30,22.04 660.87,22.04' fill='#e3eefb' stroke='#257de0' stroke-width='2' stroke-linejoin='round'/>
-<text x='750.0' y='132.0' font-size='20' fill='#191919' text-anchor='middle' font-weight='600'>0.109528</text>
+<polygon points='660.87,227.51 839.13,239.98 839.13,32.49 660.87,20.02' fill='#fde3d5' stroke='#f47230' stroke-width='1.5' stroke-dasharray='4 4' stroke-linejoin='round'/>
+<polygon points='660.87,227.51 839.13,239.98 839.13,97.51 744.02,25.84 660.87,20.02' fill='#e3eefb' stroke='#257de0' stroke-width='2' stroke-linejoin='round'/>
+<text x='750.0' y='132.0' font-size='20' fill='#191919' text-anchor='middle' font-weight='600'>0.108078</text>
 <text x='750.0' y='152.0' font-size='13' fill='#666666' text-anchor='middle' font-weight='400'>by a reason</text>
-<text x='750.0' y='266.0' font-size='15' fill='#191919' text-anchor='middle' font-weight='400'>One corner, at 56°</text>
+<text x='750.0' y='266.0' font-size='15' fill='#191919' text-anchor='middle' font-weight='400'>Sides at 86°, one corner</text>
 <polygon points='60.87,527.51 239.13,539.98 239.13,332.49 60.87,320.02' fill='#fde3d5' stroke='#f47230' stroke-width='1.5' stroke-dasharray='4 4' stroke-linejoin='round'/>
-<polygon points='60.87,527.51 239.13,539.98 239.13,397.51 144.02,325.84 60.87,320.02' fill='#e3eefb' stroke='#257de0' stroke-width='2' stroke-linejoin='round'/>
-<text x='150.0' y='432.0' font-size='20' fill='#191919' text-anchor='middle' font-weight='600'>0.108078</text>
+<polygon points='85.22,529.21 239.13,539.98 239.13,399.73 148.25,326.13 60.87,320.02 60.87,509.50' fill='#e3eefb' stroke='#257de0' stroke-width='2' stroke-linejoin='round'/>
+<text x='150.0' y='432.0' font-size='20' fill='#191919' text-anchor='middle' font-weight='600'>0.107496</text>
 <text x='150.0' y='452.0' font-size='13' fill='#666666' text-anchor='middle' font-weight='400'>by a reason</text>
-<text x='150.0' y='566.0' font-size='15' fill='#191919' text-anchor='middle' font-weight='400'>Sides at 86°, one corner</text>
-<polygon points='360.87,527.51 539.13,539.98 539.13,332.49 360.87,320.02' fill='#fde3d5' stroke='#f47230' stroke-width='1.5' stroke-dasharray='4 4' stroke-linejoin='round'/>
-<polygon points='385.22,529.21 539.13,539.98 539.13,399.73 448.25,326.13 360.87,320.02 360.87,509.50' fill='#e3eefb' stroke='#257de0' stroke-width='2' stroke-linejoin='round'/>
-<text x='450.0' y='432.0' font-size='20' fill='#191919' text-anchor='middle' font-weight='600'>0.107496</text>
-<text x='450.0' y='452.0' font-size='13' fill='#666666' text-anchor='middle' font-weight='400'>by a reason</text>
-<text x='450.0' y='566.0' font-size='15' fill='#191919' text-anchor='middle' font-weight='400'>Two parallel cuts</text>
-<polygon points='660.87,525.64 839.13,541.23 839.13,334.36 660.87,318.77' fill='#fde3d5' stroke='#f47230' stroke-width='1.5' stroke-dasharray='4 4' stroke-linejoin='round'/>
-<polygon points='839.13,400.94 750.54,326.61 660.87,318.77 660.87,496.20 685.09,527.75 839.13,541.23' fill='#e3eefb' stroke='#257de0' stroke-width='2' stroke-linejoin='round'/>
-<text x='750.0' y='432.0' font-size='20' fill='#191919' text-anchor='middle' font-weight='600'>0.107046</text>
-<text x='750.0' y='452.0' font-size='13' fill='#666666' text-anchor='middle' font-weight='400'>by 72,811 cases</text>
-<text x='750.0' y='566.0' font-size='15' fill='#191919' text-anchor='middle' font-weight='400'>Two cuts, not parallel</text>
+<text x='150.0' y='566.0' font-size='15' fill='#191919' text-anchor='middle' font-weight='400'>Two parallel cuts</text>
+<polygon points='360.87,525.64 539.13,541.23 539.13,334.36 360.87,318.77' fill='#fde3d5' stroke='#f47230' stroke-width='1.5' stroke-dasharray='4 4' stroke-linejoin='round'/>
+<polygon points='539.13,400.94 450.54,326.61 360.87,318.77 360.87,496.20 385.09,527.75 539.13,541.23' fill='#e3eefb' stroke='#257de0' stroke-width='2' stroke-linejoin='round'/>
+<text x='450.0' y='432.0' font-size='20' fill='#191919' text-anchor='middle' font-weight='600'>0.107046</text>
+<text x='450.0' y='452.0' font-size='13' fill='#666666' text-anchor='middle' font-weight='400'>by 72,811 cases</text>
+<text x='450.0' y='566.0' font-size='15' fill='#191919' text-anchor='middle' font-weight='400'>Two cuts, not parallel</text>
+<polygon points='660.87,530.88 839.13,538.67 839.13,329.12 660.87,321.33' fill='#fde3d5' stroke='#f47230' stroke-width='1.5' stroke-dasharray='4 4' stroke-linejoin='round'/>
+<polygon points='695.02,532.37 839.13,538.67 839.13,403.46 749.08,325.19 660.87,321.33 660.87,502.69' fill='#e3eefb' stroke='#257de0' stroke-width='2' stroke-linejoin='round'/>
+<text x='750.0' y='432.0' font-size='20' fill='#191919' text-anchor='middle' font-weight='600'>0.106901</text>
+<text x='750.0' y='452.0' font-size='13' fill='#666666' text-anchor='middle' font-weight='400'>by 18,338 cases</text>
+<text x='750.0' y='566.0' font-size='15' fill='#191919' text-anchor='middle' font-weight='400'>Sides at 87.5°, deeper cuts</text>
 </svg>

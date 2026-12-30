@@ -20,15 +20,15 @@ def cut(p,n,t):                                          # the part of the conve
     return o
 def para(th,w2): f=lambda x,y:np.linalg.solve([e(0),e(th)],[x,y]); return [f(0,0),f(a,0),f(a,w2),f(0,w2)]
 def shapes():
-    b=math.sqrt(.25-a*a); R=para(pi/2,b); z=.0070; out=[("Nothing cut","0.12274",.1227366,R,R)]
+    b=math.sqrt(.25-a*a); R=para(pi/2,b); out=[("Nothing cut","0.12274",.1227366,R,R)]
     out.append(("One corner, at 45°","0.109855",.1098551,R,cut(R,e(pi/4),c*(1+math.sqrt(2)))))
-    P=[float(x) for x in next(l for l in open('dips/56deep.txt') if l[0]=='P').split()[1:]]; p,z=rad(P[0]),P[1]; out.append(("One corner, at 56°","0.109528",.1095281,R,cut(R,e(p),c*(1+math.cos(p)+math.sin(p))+z)))
     th=rad(86); w2=.36961; Q=para(th,w2); C=consts(86,53,w2,.0035,.01); out.append(("Sides at 86°, one corner","0.108078",.1080783,Q,cut(Q,e(C['ph']),C['t1'])))
     C=consts(86,51,w2,.003,.025); out.append(("Two parallel cuts","0.107496",.1074961,Q,cut(cut(Q,e(C['ph']),C['t1']),-e(C['ph']),-.025)))
     X=[np.array(v) for v in((.159155,.051886),(.000971,.184618),(-.159155,.198627),(-.159155,-.118213),(-.115917,-.174561),(.159155,-.198627))]; th=rad(85); k=.3680/2
-    G=[np.linalg.solve([e(0),e(th)],[s*a/2,t*k]) for s,t in((-1,-1),(1,-1),(1,1),(-1,1))]; out.append(("Two cuts, not parallel","0.107046",.1070456,G,X)); return out
+    G=[np.linalg.solve([e(0),e(th)],[s*a/2,t*k]) for s,t in((-1,-1),(1,-1),(1,1),(-1,1))]; out.append(("Two cuts, not parallel","0.107046",.1070456,G,X))
+    w2=.373836; Q=para(rad(87.5),w2); C=consts(87.5,49,w2,.002,.038); out.append(("Sides at 87.5°, deeper cuts","0.106901",.1069006,Q,cut(cut(Q,e(C['ph']),C['t1']),-e(C['ph']),-.038))); return out
 def covers():
-    S=shapes(); B=[]; k=560; cw=300; ch=300; kind=["exact","exact","by a reason","by a reason","by a reason","by 72,811 cases"]
+    S=shapes(); B=[]; k=560; cw=300; ch=300; kind=["exact","exact","by a reason","by a reason","by 72,811 cases","by 18,338 cases"]
     for i,(nm,ar,val,full,p) in enumerate(S):
         assert abs(area(p)-val)<1.5e-6,(nm,area(p),val); q=np.array(full); mid=(q.min(0)+q.max(0))/2; at=(cw*(i%3)+cw/2-k*mid[0],ch*(i//3)+130+k*mid[1])
         B+=[poly(full,at,k,fill=PEACH,stroke=ORANGE,stroke_width=1.5,stroke_dasharray='4 4',stroke_linejoin='round'),poly(p,at,k,fill=PALE,stroke=BLUE,stroke_width=2,stroke_linejoin='round')]
@@ -47,7 +47,7 @@ def fit(K,p):
                 if R.x[2]>best[0]: best=(R.x[2],x,g,q+R.x[:2])
     return best
 def curves():
-    p=shapes()[4][4]; th=rad(86); D=np.linspace((th-pi/4)/2,math.asin(2*a),20001); o=th-D; d=D[np.argmax((np.sin(th-2*D)/2-(np.sin(o)-np.cos(o))*a)/(np.cos(D)-np.sin(D)))]
+    p=shapes()[3][4]; th=rad(86); D=np.linspace((th-pi/4)/2,math.asin(2*a),20001); o=th-D; d=D[np.argmax((np.sin(th-2*D)/2-(np.sin(o)-np.cos(o))*a)/(np.cos(D)-np.sin(D)))]
     x=(2*a-math.sin(d))/4/(math.cos(d)-math.sin(d)); y=.25-x; T=np.arange(180)*pi/90
     L=[("The circle","sets the width",np.c_[np.cos(T),np.sin(T)]*c),("The segment, there and back","0.5 long",np.array([[-.25,0],[.25,0]])),
        ("The thin rectangle","sets the height",np.array([[x,y],[-x,y],[-x,-y],[x,-y]])),("The fat parallelogram","the tightest fat curve found",np.array([[-.1771110,.0472823],[-.1310660,-.1281625],[.1771110,-.0472823],[.1310660,.1281625]]))]
