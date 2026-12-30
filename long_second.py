@@ -1,4 +1,4 @@
-"""long_second.py long.txt .2: a second check of long.txt, written from LONG.md without the code of long.py. It tests points (A, B) on a grid, not the parts between them. Needs numpy."""
+"""long_second.py long.txt .15: a second check of long.txt, written from LONG.md without the code of long.py. It tests points (A, B) on a grid, not the parts between them. Needs numpy."""
 import numpy as np,math,sys
 from multiprocessing import Pool
 pi=math.pi;a=1/pi;b=math.sqrt(.25-a*a);d=math.radians
@@ -17,7 +17,7 @@ def rows(k,A,B,case):                     # list of (coef, angle array deg), rhs
     if k=='XW': assert case=='W' and (A+x>=22.5-1e-9).all(); t=math.tan(d(22.5)); return [(1,x),(t,x+90)],a*(1+t)
     if k[:2]=='XT': assert case=='W'; s=float(k[2:]); assert 22.5<=s<180; return [(1,x-s),(math.sin(d(s)),x+90)],a*(math.cos(d(s))+math.sin(d(s)))
     raise ValueError(k)
-g=np.arange(0,55.65+step,step); AA,BB=[z.ravel() for z in np.meshgrid(g,g)]; m=(AA<=BB)&(AA+BB>=44.3)&(AA+BB<=90)&(BB<=55.65); AA,BB=AA[m],BB[m]
+g=np.arange(0,55.65+step,step); AA,BB=[z.ravel() for z in np.meshgrid(g,g)]; m=(AA<=BB)&(AA+BB>=55.6)&(AA+BB<=90)&(BB<=55.65); AA,BB=AA[m],BB[m]
 def one(c):
     case=c[0]; m=(AA+BB/2>=22.5) if any(q[:2]=='XW' for q in c) else np.ones(len(AA),bool); A,B=AA[m],BB[m]; V=[];R=0
     for q in c[1:]:

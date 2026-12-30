@@ -7,7 +7,7 @@ Given such a condition, the smallest shape of the family is ordinary calculus. T
 
 **Where it stands (2026-12-30).** There is an exact condition for a rectangle 1/π wide with one corner cut at 45°: the circle and the doubled segment fit. The proof is `ARGUMENT.md`: a mean over all angles covers every curve
 no longer than the rectangle, and three short inequalities cover the longer ones. It needs no list of cases and no computer. An earlier list of 20 cases is kept as a second check. It is the least area for one corner cut at 45° and any width.
-**At nearly every other angle the condition fails** (`ANGLES.md`): a circle with a small ripple is shorter and still does not fit. The exceptions are 90° over an even number, and there it is exact, for every even number (`EVEN.md`, `LONG.md`). **So for a cut angle under 70.2° the question has a full answer.** For the angles other than 45° one step is a table of 22 sets of weights, checked by computer.
+**At nearly every other angle the condition fails** (`ANGLES.md`): a circle with a small ripple is shorter and still does not fit. The exceptions are 90° over an even number, and there it is exact, for every even number (`EVEN.md`, `LONG.md`). **So for a cut angle under 70.2° the question has a full answer.** For the angles other than 45° one step is a table of 17 sets of weights, checked by computer.
 **An exact condition for parallelograms, with no tree of cases** (`PARALLELOGRAM.md`): with a strip 1/π wide and an angle from 85.67° to 90°, the circle and the rectangles of perimeter 1 decide. The idea is to follow one dip of the curve's width, where the reason that it does not fit cannot change.
 
 **Smaller covers.** 0.107474 (`TWO.md`): a parallelogram of 85° with two corners cut (0.107287 with a deeper cut and three times the cases). With cuts that are not parallel, **0.107046**, by 72,811 cases. 0.107995 (`TILT.md`): a parallelogram with an angle of 85° and one corner cut. 0.108927 (`COVER.md`): one corner cut at 52.76°, a little less deep than the circle allows. The mean is not enough there, but the mean and convexity are. No mathematician has read any of these arguments.
@@ -59,9 +59,9 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 |---|---|
 | Step 2 on random numbers, `checks.py` | The least sum is positive. With a planted wrong weight it is negative |
 | The 20 cases, `certificate.py check cases.txt` | Accepted, least length 1.002420 |
-| Long curves, every cut angle up to 22.5°, `long.py long.txt` | Accepted, 22 sets of weights |
-| The same by separate code at 23,766 points, `long_second.py long.txt .2` | Holds, least length 1.0007 |
-| Planted faults, `long_faults.py long.txt` | All 31 refused |
+| Long curves, every cut angle up to 22.5°, `long.py long.txt` | Accepted, 17 sets of weights |
+| The same by separate code at 29,670 points, `long_second.py long.txt .15` | Holds, least length 1.0010 |
+| Planted faults, `long_faults.py long.txt` | All 26 refused |
 | The older proof at seven angles, `even.py even/*.txt` | Accepted, least length 1.0001 |
 | The cover 0.108927, `cover.py cover.txt` | Accepted, 386 leaves for the mean, least length 1.0003 for the long curves |
 | The parallelogram's conditions and 301 rectangles, `parallelogram.py` | Hold at 8,681 angles |
@@ -97,7 +97,7 @@ They are small, so the failures are too: 0.0000001 to 0.000015. The worst curves
 
 ```bash
 python3 checks.py && python3 certificate.py check cases.txt && python3 faults.py     # the proof's checks, seconds
-python3 long.py long.txt && python3 long_second.py long.txt .2 && python3 long_faults.py long.txt     # LONG.md, a minute
+python3 long.py long.txt && python3 long_second.py long.txt .15 && python3 long_faults.py long.txt     # LONG.md, a minute
 python3 even.py even/*.txt && python3 even_faults.py     # EVEN.md, the older proof, seconds
 python3 cover.py cover.txt && python3 cover_faults.py     # COVER.md, seconds
 python3 tilt.py tilt.gz && python3 tilt_faults.py     # TILT.md, seconds

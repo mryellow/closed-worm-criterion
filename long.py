@@ -2,7 +2,7 @@
 
 File:  P p0 s1 s2 ..   the cut angle is at most p0 degrees; the turned steps s_i >= p0
        c k:w k:w ..    a set of weights for case c (H or W): weight w/1000 for the fact k
-The program covers the region 0 <= A <= B <= 55.65, 44.3 <= A + B <= 90 with squares, for both cases. In each square one of the sets must give
+The program covers the region 0 <= A <= B <= 55.65, 55.6 <= A + B <= 90 with squares, for both cases. In each square one of the sets must give
 |K| > 1 by the lemma, for every (A, B) in the square. If none does, the square is cut in four.
 
 A fact is (terms, rhs, kind): sum of coef * w(angle) >= rhs (kind '>') or == rhs (kind '=').
@@ -66,7 +66,7 @@ def bound(F,lam,A,B,half):
         _,lip[G]=piecewise([(co,rad(o)) for (g,o),co in c.items() if g==G])
     sens=(lip['B']+lip['A']+lip['X']/2)*rad(half)
     return (2*R/(mx+sens) if mx+sens>0 else float('inf')),R,mx,sens
-S1=44.3; BMAX=55.65; EPS=1e-6
+S1=55.6; BMAX=55.65; EPS=1e-6
 def meets(A,B,h):                 # the square meets the region: no side of either separates them
     return A+h>=0 and A-h<=45 and B+h>=S1/2 and B-h<=BMAX and A-h<=B+h and A+B+2*h>=S1 and A+B-2*h<=90
 def valid(k,A,B,h,p0):            # is the fact proved for every point of the cell in the region? Only fact 6 has a condition: p <= B/2 + A

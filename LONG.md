@@ -1,6 +1,6 @@
 # Long curves, for every cut angle up to 22.5°
 
-No mathematician has read this. The proof was found by a sub-agent (Fable). It was then checked line by line by a second model, and step 7 was tried with separate code. It uses the words of `ARGUMENT.md` and `EVEN.md`: a = 1/π, b = √(1/4 − 1/π²), w(x) the whole width of K at the angle x, h(x) = w(x + 90°) the height. Angles are in degrees.
+No mathematician has read this. The proof was found by a sub-agent (Fable). It was then checked line by line by a second model, and step 7 was tried with separate code. The second model added the reflection lemma of step 3, which makes the region of step 7 smaller. It uses the words of `ARGUMENT.md` and `EVEN.md`: a = 1/π, b = √(1/4 − 1/π²), w(x) the whole width of K at the angle x, h(x) = w(x + 90°) the height. Angles are in degrees.
 
 **Theorem.** Let 0 < p ≤ 22.5°. Let K be a closed curve with a centre, of length |K| ≤ 1. (As in `ARGUMENT.md`, K may be taken convex.) Suppose that at every angle x one of these holds:
 
@@ -60,7 +60,24 @@ Suppose that some width is over b. Turn K until its greatest width D > b is at 9
 - Let B > 0 be the first angle with w(B) = a, and −A the first one the other way. Then w < a between −A and B. As a = w(B) > b sin B, B < 55.65°, and so is A.
 - At B the width is a, so W fails, and by the diagonal h(B) ≤ b, so H fails. So **T holds at B and at −A, with both signs.**
 - The mirror image of K has the same properties, with A and B changed. So let **B ≥ A**.
-- If A + B ≤ 44.359° then |K| > 1, by `ARGUMENT.md` (two places where the width is a cannot be close). That is a contradiction. So from here on **A + B > 44.3°**, and p ≤ 22.5° < A + B.
+- **A + B > 55.64°**, by the next two points. So from here on p ≤ 22.5° < A + B, and B > 27.8°.
+
+**If A + B ≤ 39.54°, then |K| > 1.** This is case 1 of the older proof in `EVEN.md`, by hand.
+
+**The reflection lemma.** Let P and −P be the ends of the greatest width D, upright. Let w(B) = w(−A) = a with A, B ≥ 0, and S = A + B < 90°. Then
+
+  |K|²/4 ≥ D² cos² S + 4a² sin²(S/2) + 4aD cos S · sin(S/2) · cos((B − A)/2).
+
+*Proof.* Go along the boundary of K from P to −P on the right. It touches the line with normal B at a point X, and after that the line with normal −A at a point Y. Both lines are a/2 from the centre. This half of the boundary is at least |PX| + |XY| + |Y(−P)| long. Reflect in the second line and then in the first: the path becomes one from P to the
+image P* of −P, and is at least |PP*| long. Two reflections are a turn by 2S about the point Z where the lines cross, and |Z| = a/(2 cos(S/2)), at the angle (B − A)/2. So P − P* is the sum of two vectors. One is P turned by S and D cos S long. The other is 2a sin(S/2) long. The angle between them is |B − A|/2. ∎
+
+**So |K| > 1 for 33.5° < S < 55.64°.** As |B − A| ≤ S, the last cosine is at least cos(S/2). With D > b, and 1/4 = a² + b²,
+
+  |K|²/4 − 1/4 > (a − b sin S)(a + b sin S − 2a cos S).
+
+The first factor is positive up to sin S = a/b, S = 55.64°. The second is positive from 33.48° on. ∎
+
+In words: the cut plays no part here. A long chord alone keeps the two ends of the dip far apart. The limit is the true one. The rhombus with the diagonals a and b has perimeter 1, the width a at 0, and the width a again at 55.64°.
 
 ## 4. The facts at the two ends
 
@@ -88,53 +105,46 @@ Each fact is a sum of widths, with fixed factors, that is at least a fixed numbe
 
 ## 7. The check
 
-The region is 0 ≤ A ≤ B ≤ 55.65°, 44.3° ≤ A + B ≤ 90°. Take one set of weights: at least 0 for facts 2 to 7, of any sign for fact 1. Add the facts up with these weights:
+The region is 0 ≤ A ≤ B ≤ 55.65°, 55.6° ≤ A + B ≤ 90°. Take one set of weights: at least 0 for facts 2 to 7, of any sign for fact 1. Add the facts up with these weights:
 
   Σ cᵢ w(vᵢ) ≥ R, and so by the lemma |K| ≥ 2R / max Φ.
 
-**For each (A, B) in the region, and for each case, one of the 22 sets below gives |K| > 1.** That is a contradiction with |K| ≤ 1. ∎
+**For each (A, B) in the region, and for each case, one of the 17 sets below gives |K| > 1.** That is a contradiction with |K| ≤ 1. ∎
 
 The weights are in thousandths. EB and EA are fact 1. Cy is fact 2 at y degrees. D+d is fact 3. TBs and TAs are fact 4 with the step s. HB and HA are fact 5. XH is h(x₀) > b. XW is fact 6, and XTs is fact 7.
 
 | Case | Set |
 |---|---|
-| H | EB 181, EA 361, C50 31, C55 58, D+1 2166, D+10 202, TB22.5 161, XH 614 |
-| H | EB 291, EA 323, D+1 5849, D+5 272, TB22.5 99, TA22.5 46, XH 642 |
-| H | EB 95, EA 196, C60 119, C65 14, D+1 294, D+20 158, TB22.5 202, TA22.5 112, TB35 74, TA35 35, XH 489 |
-| H | EB 222, EA 152, C65 23, D+1 1808, D+10 197, TB22.5 131, TA22.5 105, TB35 56, TA35 95, HA 22, XH 530 |
-| H | EB 7, EA 3, C65 37, C70 72, D+1 412, D+20 168, TB22.5 333, TA22.5 304, TB35 3, HA 18, XH 490 |
-| H | EB 209, EA 213, C50 35, C55 30, D+1 2079, D+10 198, TB22.5 133, TA22.5 113, TB35 42, TA35 42, XH 544 |
-| H | EB 40, EA 2, C75 226, C80 76, TB22.5 276, TA22.5 312, TB35 51, HA 5, XH 282 |
-| W | EB 166, EA 77, C80 130, C85 237, TA22.5 28, HB 302, XT22.5 182, XW 227 |
-| W | EB 169, EA 297, C80 31, C85 396, HB 314, XW 203 |
-| W | EB 123, EA 107, C85 102, C90 260, TA22.5 134, HB 161, HA 81, XT22.5 165, XW 198 |
-| W | EB 198, EA 403, C75 28, C80 429, HB 248, XW 132 |
-| W | EB 193, EA 432, C85 413, C90 144, HB 45, XW 171 |
-| W | EB 350, EA 403, C85 78, C90 554, TB22.5 44, TA22.5 5 |
-| W | EB 138, EA 102, C80 3, C85 350, TA22.5 128, HB 170, HA 86, XT22.5 210, XW 153 |
-| W | EB 122, EA 242, C80 403, C85 45, TA22.5 5, HB 182, XT22.5 99, XW 258 |
-| W | EB 306, EA 428, C90 165, C95 538 |
-| W | EB 278, EA 305, C80 385, C85 110, TB22.5 130, TA22.5 4, HB 76, XT22.5 120 |
-| W | EB 203, EA 329, C80 266, C85 146, HB 327, XW 161 |
-| W | EB 248, EA 237, C80 145, C85 278, TB22.5 131, TA22.5 22, HB 119, HA 39, XT22.5 175 |
-| W | EB 323, EA 456, C80 503, C85 14, HB 198 |
-| W | EB 256, EA 493, C85 106, C90 392, HB 271 |
-| W | EB 381, EA 385, C90 582, TB22.5 47, TA22.5 62 |
+| H | EB 146, EA 294, D+1 4846, D+20 279, TB22.5 155, TA22.5 74, TB35 53, XH 638 |
+| H | EB 229, EA 211, C50 13, D+1 3923, D+10 231, TB22.5 159, TA22.5 129, TB35 13, TA35 17, XH 589 |
+| H | EB 86, EA 166, C65 21, C70 95, D+1 255, D+20 155, TB22.5 260, TA22.5 86, TB35 39, TA35 105, XH 456 |
+| H | EB 97, EA 51, C70 117, C75 41, D+10 66, D+20 23, TB22.5 217, TA22.5 254, TB35 49, TA35 28, HA 34, XH 411 |
+| H | EB 11, EA -15, C65 10, C70 135, D+20 131, TB22.5 332, TA22.5 321, HA 12, XH 461 |
+| H | EB 40, EA 240, D+1 4647, D+20 300, TB22.5 276, TA22.5 88, TB35 24, XH 656 |
+| H | EB 44, EA 6, C75 253, C80 49, TB22.5 270, TA22.5 303, TB35 50, TA35 13, XH 283 |
+| W | EB 136, EA 143, C80 324, C85 84, HB 284, XT22.5 142, XW 246 |
+| W | EB 162, EA 134, C80 112, C85 257, TA22.5 72, HB 212, HA 28, XT22.5 166, XW 206 |
+| W | EB 192, EA 286, C75 127, C80 284, HB 216, XT22.5 68, XW 223 |
+| W | EB 204, EA 330, C85 275, C90 226, TA22.5 98, HB 38, XW 198 |
+| W | EB 190, EA 83, C80 19, C85 337, HB 301, XT22.5 206, XW 219 |
+| W | EB 268, EA 237, C85 327, C90 118, TB22.5 149, TA22.5 65, HB 89, HA 23, XT22.5 115 |
+| W | EB 272, EA 378, C80 98, C85 408, TB22.5 148, TA22.5 24, HB 100 |
+| W | EB 153, EA 86, C80 37, C85 315, TA22.5 81, HB 259, HA 22, XT22.5 158, XW 232 |
+| W | EB 195, EA 331, C85 265, C90 258, TA22.5 108, HB 5, XW 198 |
+| W | EB 105, EA 91, C80 309, C85 61, TA22.5 151, HB 189, HA 46, XT22.5 168, XW 207 |
 
 **Between points.** `long.py` starts with one square over the region. In a square with half side h, it tries the sets at the centre. There Φ is a sum of pieces c · cos(u − ψ) between the kinks vᵢ ± 90°, so its greatest value is found piece by piece, exactly. For another (A, B) in the square, the angles that turn with B move by at most h, those with −A by h, those with
-B/2 by h/2. So Φ(u) changes by at most (Λ_B + Λ_A + Λ_X/2) h, where Λ_G is the greatest slope of the part of Φ whose angles turn with G. The slopes are found piece by piece too. If a set gives 2R > (max Φ + that change)(1 + 10⁻⁶), the square is done. If none does, it is cut in four. This ends with 1,069 squares in case H and 772 in case W.
+B/2 by h/2. So Φ(u) changes by at most (Λ_B + Λ_A + Λ_X/2) h, where Λ_G is the greatest slope of the part of Φ whose angles turn with G. The slopes are found piece by piece too. If a set gives 2R > (max Φ + that change)(1 + 10⁻⁶), the square is done. If none does, it is cut in four. This ends with 833 squares in case H and 445 in case W.
 
 **What the check is.** Plain double precision. The rounding is under 10⁻¹². `long.py` has the facts, the exact maximum and the check. `long_make.py` finds the sets, and is not trusted.
-
-**An example.** At A = B = 22.18° in case H, take the weights 0.385 for w(B), 0.385 for w(−A), 7.925 for w(90°) − w(91°), and 0.717 for h(B/2) > b. So R = 0.385 · 2a + 0.717 b = 0.52157. The greatest value of Φ is 1.00286, so |K| ≥ 1.0402.
 
 ## Tests
 
 | Test | Result |
 |---|---|
-| `long.py long.txt` | Accepted, 7 sets in case H and 15 in case W |
-| `long_second.py long.txt .2`, separate code, 23,766 points (A, B) | At each point the best set gives at least 1.0016 in case H and 1.0007 in case W |
-| `long_faults.py long.txt`, 31 planted faults, one for each set left out | All refused |
+| `long.py long.txt` | Accepted, 7 sets in case H and 10 in case W |
+| `long_second.py long.txt .15`, separate code, 29,670 points (A, B) | At each point the best set gives at least 1.0012 in case H and 1.0010 in case W |
+| `long_faults.py long.txt`, 26 planted faults, one for each set left out | All refused |
 | Lemmas 2 and 3 on 40,000 random curves, by separate code (not kept) | Both hold |
 | The facts on curves that have no copy, from a linear program (not kept) | All hold |
 | Attack at p = 2°, 5.625° and 22.5°: hill climbing for a short curve with no copy and a width over b (not kept) | Least length 1.0004, a doubled segment a little longer than 1/2 |
@@ -144,7 +154,7 @@ A doubled segment of length over 1/2 has W or H at every angle, so such curves c
 ## What was found on the way (numerical only)
 
 - With all the information of `EVEN.md` (T on the whole of [B′, B] and [−A, −A′]) a linear program gives least length 1.035, at A′ = B′ = 0, A + B near 44°, nearly the same for p = 1°, 2° and 5°. The slack of the earlier grid went to 0 with p only because T was used at four places.
-- The best weights for the facts above give at least 1.026 in case H and 1.019 in case W, on a grid of 2°. A first list had 132 cells, each with its own weights, and gave 1.003. The 22 sets give less, because each has to serve a larger part of the region. With no case at x₀ the best is 1.002, near A + B = 90°: positive, but too thin to rely on.
+- The best weights for the facts above give at least 1.026 in case H and 1.019 in case W, on a grid of 2°. A first list had 132 cells, each with its own weights, and gave 1.003. The 17 sets give less, because each has to serve a larger part of the region. With no case at x₀ the best is 1.002, near A + B = 90°: positive, but too thin to rely on.
 - The same facts with p₀ = 30° are not enough: fact 6 needs p ≤ B/2 + A, which fails for small A. For 22.5° < p < 45° nothing is proved here.
 
 ## Not done
