@@ -92,6 +92,34 @@ An attack with random curves does not find this. A search with 10,000 bad curves
 
 The attack and the walk are numerical. They can find an error, but they prove nothing.
 
+## A second hexagon, by the same proof: area 0.1064208
+
+**Its second check is not finished yet.** All the other checks have passed. Until it is, 0.1065942 is the result to use.
+
+| Direction u | b |
+|---|---|
+| 0° | 0.3183099 |
+| 180° | 0 |
+| 229.026° | -0.312339 |
+| 271.166° | -0.27053 |
+| 27.904° | 0.545505 |
+| 83.866° | 0.661555 |
+
+Only the first two sides are parallel, exactly 1/π apart. There are 6 other circuits, each with three sides. The shifts of the fact M are 27.9°, 49.03°, 83.87° and 88.83°. The proof is in `strip2.xz`.
+
+Corners: (0.318310, 0.564549), (0.280909, 0.635175), (0, 0.665364), (0, 0.413690), (0.161000, 0.273863), (0.318310, 0.277065).
+
+| Test | Result |
+|---|---|
+| `strip.py` | Accepted. 426 ranges, 599,687 leaves (at most 5,011 in one range), 4,709,357 cells, least length 1.000001 |
+| `strip_second.py` | **Not finished yet** |
+| `strip_faults.py` | 677 planted, all refused |
+| Curves walked through the trees | 1,600 curves, 1,745 dips, 6,914 leaves met (at most 52 different ones in a run of 200). No fact fails by more than 2.8·10⁻¹⁶ |
+| Attack | 1.00006 on the kept curves (the circle polygon), 1.0004 from the attack. All 37,858 kept bad curves fit |
+| `strip_width.py` | None is blocked |
+
+A search gave a hexagon of 0.106233 near this one. No kept curve and no attack broke it. But for dips near 23.6° the linear program found lengths of only 1.00002, so its proof has almost no room. It was stopped. It is not proved.
+
 ## Weak points
 
 - No mathematician has read it.
@@ -105,6 +133,8 @@ The attack and the walk are numerical. They can find an error, but they prove no
     python3 strip_second.py strip.xz   # the second check
     python3 strip_faults.py strip.xz   # planted errors
     python3 strip_width.py strip.xz    # constant width; also needs scipy
+
+The same commands take `strip2.xz`. The proof is then about 3 hours of one core.
 
 All of them need numpy. `strip_make.py` (needs scipy) makes the trees and `strip_short.py` makes their weights short. They need no trust.
 
