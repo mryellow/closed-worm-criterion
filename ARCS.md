@@ -102,6 +102,10 @@ It is not known that z(p) is enough. A curve with more than one dip may need mor
 
 ### The pieces
 
+![The worst curve with one dip for a cut at 56°: its arcs, sides and corners, and the curve in the shape at the turns where three lines hold it at once](figures/arcs.svg)
+
+*The curve of the row for 56°, and the shape with z(56°). On the left of the three, its pieces. In the middle and on the right, the curve at the middle turn of a stretch with no room, and in grey at the first and the last turn of the stretch. `figures.py` draws it and checks it.*
+
 By the mirror image the curve has three angles e₁ > e₂ > e₃ > 0 and four lengths. R₁ = t/C and R₂ = t/S.
 
 | Piece | Normal, from the middle of the dip | Size |
@@ -113,7 +117,7 @@ By the mirror image the curve has three angles e₁ > e₂ > e₃ > 0 and four l
 | Sides | ±(90° − e₂) | m₂ |
 | Sides | ±(90° − e₁) | m₁ |
 
-T with + has no room from −e₁ to −e₂, from −e₃ to 0, and at the first turn −σ of the dip. K has a centre, so every choice of the seven numbers is a closed curve. Its length is 1 when, with the angles in radians,
+T with + has no room from −e₁ to −e₂, from −e₃ to 0, and at the first turn −σ of the dip. The weights are there. K has a centre, so every choice of the seven numbers is a closed curve. Its length is 1 when, with the angles in radians,
 
   2e₃ R₁ + 2(e₁ − e₂) R₂ + m₀ + 2(m₁ + m₂ + m₃) = 1/2.
 
@@ -170,7 +174,7 @@ This is the lemma of `ARGUMENT.md` with a density in place of weights at a few t
 7. **The best dip.** Along the curves of step 5, dz/dσ = −2[ν₀ f′(x₀) + λ₀ T′(x₀)] at the dip end x₀ = −σ, with f′(x₀) = V sin σ − A cos σ and T′(x₀) = 2[S A sin σ − V sin(p − σ)]. The weights give the slope, as they do in any linear program. There are two cases:
 
    - **Form B, from 56.3276° to 59.1491°.** The slope is 0, and m₀ ≥ 0.
-   - **Form K, from 54.8085° to 56.3276°.** At slope 0 the side m₀ would be under 0. The best curve has **m₀ = 0**, and z has a corner there as the dip changes. Then P₃ = (c / cos(p − σ)) · (C, S): the corner is on the line from the centre in the direction p, and **t = 2c [C + S² cos σ / cos(p − σ)].** One equation, the length, is left for σ.
+   - **Form K, from 54.8085° to 56.3276°.** At slope 0 the side m₀ would be under 0. The best curve has **m₀ = 0**, and z has a corner there as the dip changes. Then P₃ = (c / cos(p − σ)) · (C, S): the corner is on the line from the centre in the direction p, and **t = 2c [C + S² cos σ / cos(p − σ)].** One equation, the length, is left for σ. With no side in the middle, T with + has no room from 0 to e₃ either: the first arc rolls on the side for 2e₃ of turns. There is one more short stretch with no room, from e₂ to 90° − e₁ − p. It is there because C m₃ = S m₂. The weights are 0 on both.
 
 **The ends of the range.** At 54.8085° the weight ν₀ falls to 0, and below that another form takes over. At 59.1491° e₁ = e₂: the second arc is gone, and above that the form is another again. Neither is worked out.
 
@@ -192,7 +196,7 @@ The radii, the law and the list of pieces were right.
 | The lemma, the twin, steps 1 to 7 | By hand, by Fable. Not checked by a second model |
 | The curve is the best for its own dip | The lemma, with Ψ ≤ 2M at 20,000 normals. Numerical |
 | Its dip is the best dip | Form B: slope 0, and the scan of `arcs.py` from 40° to 84° has one peak. Form K: the slope has the right sign on the side of longer dips. On the side of shorter dips the grid program gives less (table below). Numerical, at 55°, 56° and 57° only |
-| No curve with more dips needs more | Not known |
+| No curve with more dips needs more | Proved at 56.7°, 57°, 57.5°, 58° and 58.5° (`ONEDIP.md`). Not known at other angles |
 
 ## What this gives, and what it does not
 
@@ -232,6 +236,7 @@ The radii, the law and the list of pieces were right.
 | The 15 formulas of steps 1 to 4 and of form K, each one against the numbers of `seven.py` (not kept) | Hold to 3·10⁻¹⁶ at 55°, 56°, 57° and 58.5° |
 | dz/dσ from the weights against a difference of z (not kept) | Agree to seven places at three points |
 | The 12 equations before they were made short, solved by a library (scipy, not kept) | The same z, numbers and weights |
+| `figures.py`: the curve of 56° as a polygon with about 2,850 corners, turned in the shape with z(56°) in steps of 0.02° | It is 1 long. The room is 0 to 6·10⁻⁹ from −e₃ to e₃, from e₂ to e₁, from −(90° − e₁ − p) to −e₂ and at the first turn of the dip. It is under 0 at every other turn |
 | The weights of the grid program at 56°, grid 0.25° (not kept) | Constant on the two stretches, 1.4331 and 0.9667, in the ratio tan p. One weight of 0.19 at the first turn of the dip |
 
 One run of `arcs.py` on the grid of 0.25° takes about three minutes, or one minute for one dip. `seven.py` takes 20 seconds. The law itself has no test apart from its proof, which is two lines.
@@ -264,7 +269,7 @@ So z falls fast on the side of shorter dips. This is the corner of z in form K. 
 
 - A check by a second model, and separate code for the equations.
 - The forms below 54.81° and above 59.15°.
-- A proof that no curve with more dips needs more than z(p).
+- A proof that no curve with more dips needs more than z(p). `ONEDIP.md` has it at five angles from 56.7° to 58.5°.
 - A proof, and not a scan, that the dip of the table is the best dip.
 - The same for tilted sides and for two cuts.
 - Exact arithmetic. `seven.py` is in double precision.

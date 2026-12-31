@@ -9,13 +9,14 @@ Given such a condition, the smallest shape of the family is ordinary calculus. T
 no longer than the rectangle, and three short inequalities cover the longer ones. It needs no list of cases and no computer. An earlier list of 20 cases is kept as a second check. It is the least area for one corner cut at 45° and any width.
 **At nearly every other angle the condition fails** (`ANGLES.md`): a circle with a small ripple is shorter and still does not fit. The exceptions are 90° over an even number, and there it is exact, for every even number (`EVEN.md`, `LONG.md`). **So for a cut angle under 70.2° the question has a full answer.** For the angles other than 45° one step is a table of 17 sets of weights, checked by computer.
 **An exact condition for parallelograms, with no tree of cases** (`PARALLELOGRAM.md`): with a strip 1/π wide and an angle from 85.67° to 90°, the circle and the rectangles of perimeter 1 decide. The idea is to follow one dip of the curve's width, where the reason that it does not fit cannot change.
-**A law for the curve that decides** (`ARCS.md`): where the cut blocks a curve with no room to spare over a stretch of turns, the radius of curvature of the curve is fixed by the cut. This step is by hand. By numbers, the worst curves with one dip at cuts of 53° to 60° are made of circle arcs of two known radii, corners and a few straight sides. **For cuts from 54.81° to 59.15° that curve is solved:** its seven numbers are closed forms in two unknowns, and the allowance z(p) that it forces is the greatest value of a function of one unknown (`seven.py`, no grid). At 56° no cover of the kind of `DIPS.md` has an area under 0.109238, and `DIPS.md` proves 0.109528. No new cover comes from it.
+**A law for the curve that decides** (`ARCS.md`): where the cut blocks a curve with no room to spare over a stretch of turns, the radius of curvature of the curve is fixed by the cut. This step is by hand. By numbers, the worst curves with one dip at cuts of 53° to 60° are made of circle arcs of two known radii, corners and a few straight sides. **For cuts from 54.81° to 59.15° that curve is solved:** its seven numbers are closed forms in two unknowns, and the allowance z(p) that it forces is the greatest value of a function of one unknown (`seven.py`, no grid). At 56° no cover of the kind of `DIPS.md` has an area under 0.109238, and `DIPS.md` proves 0.109528. No new cover comes from it. **At 56.7°, 57°, 57.5°, 58° and 58.5° that curve does decide, exactly** (`ONEDIP.md`): z(p) is enough for curves with any number of dips. At 57° the least area is 0.1093994.
+**Two opposite corners cut at 45°: the third curve is the square** (`SQUARE.md`). For a rectangle 1/π wide, the circle, the segment and the square of side 1/4 decide, and the least area is exactly **0.1081828**. The idea is to take the mean of a curve and its quarter turn. Then one turn is enough. With a third cut the segment no longer fits in this rectangle, and by numbers a longer rectangle costs more than the cut takes away.
 
-![Six convex shapes that hold every closed curve of length 1. Nothing cut 0.12274, one corner at 45° 0.109855, sides at 86° with one corner cut 0.108078, two parallel cuts 0.107496, two cuts not parallel 0.107046, sides at 87.5° with two deeper parallel cuts 0.106901.](figures/covers.svg)
+![Eight convex shapes that hold every closed curve of length 1. Nothing cut 0.12274, one corner at 45° 0.109855, two corners at 45° 0.108183, sides at 86° with one corner cut 0.108078, two parallel cuts 0.107496, two cuts not parallel 0.107046, sides at 87.5° with two deeper parallel cuts 0.106901, and with cuts not parallel 0.106594.](figures/covers.svg)
 
-*Six of the shapes, all to one scale. Orange is what is cut away from the rectangle or the parallelogram.*
+*Eight of the shapes, all to one scale. Orange is what is cut away from the rectangle or the parallelogram.*
 
-**Smaller covers.** 0.107474 (`TWO.md`): a parallelogram of 85° with two corners cut (0.107287 with a deeper cut and three times the cases). With cuts that are not parallel, 0.107046, by 72,811 cases. 0.107995 (`TILT.md`): a parallelogram with an angle of 85° and one corner cut. **0.109528 (`DIPS.md`): one corner cut at 56°, by a reason and not a tree of cases.** A short dip of the width pays for itself, and a long one makes the curve too long. That is three closed forms and two checks in one unknown. **With sides tilted to 86° the same idea gives 0.108437** (`TDIPS.md`), still with no tree of cases: ten tables in one unknown. A better step for short dips brings one cut to **0.108078** (`DEPTH.md`). A second, parallel cut brings it to 0.107874 (`TWODIPS.md`), again with no tree, but with larger tables. One better choice of dip then brings it to 0.107496 (`SHIFTS.md`). **With one more question, at a turn outside that dip, it goes to 0.106901, the least so far** (`SECOND_DIP.md`). That one needs short trees of cases again, 18,338 in all. 0.108927 (`COVER.md`): one corner cut at 52.76°, a little less deep than the circle allows. The mean is not enough there, but the mean and convexity are. No mathematician has read any of these arguments.
+**Smaller covers.** 0.107474 (`TWO.md`): a parallelogram of 85° with two corners cut (0.107287 with a deeper cut and three times the cases). With cuts that are not parallel, 0.107046, by 72,811 cases. 0.107995 (`TILT.md`): a parallelogram with an angle of 85° and one corner cut. **0.109528 (`DIPS.md`): one corner cut at 56°, by a reason and not a tree of cases.** A short dip of the width pays for itself, and a long one makes the curve too long. That is three closed forms and two checks in one unknown. **With sides tilted to 86° the same idea gives 0.108437** (`TDIPS.md`), still with no tree of cases: ten tables in one unknown. A better step for short dips brings one cut to **0.108078** (`DEPTH.md`). A second, parallel cut brings it to 0.107874 (`TWODIPS.md`), again with no tree, but with larger tables. One better choice of dip then brings it to 0.107496 (`SHIFTS.md`). **With one more question, at a turn outside that dip, it goes to 0.106901** (`SECOND_DIP.md`). That one needs short trees of cases again, 18,338 in all. **The least so far is 0.1065942** (`STRIP.md`): a hexagon with two cuts that are not parallel, by one method for any polygon with two parallel sides, and 231,476 cases. 0.108927 (`COVER.md`): one corner cut at 52.76°, a little less deep than the circle allows. The mean is not enough there, but the mean and convexity are. No mathematician has read any of these arguments.
 
 | Shape | Exact condition | Least area |
 |---|---|---|
@@ -23,6 +24,8 @@ no longer than the rectangle, and three short inequalities cover the longer ones
 | Rectangle (Schaer and Wetzel 1972) | the circle and the segment fit | 0.12274 |
 | Parallelogram 1/π wide, 85.67° to 90° (here, `PARALLELOGRAM.md`) | the circle and the rectangles fit | 0.117737 |
 | Rectangle 1/π wide, one corner cut at 45° (here) | the circle and the segment fit | **0.109855** |
+| Rectangle 1/π wide, two opposite corners cut at 45° (here, `SQUARE.md`) | the circle, the segment and the square fit | **0.108183** |
+| One corner cut at 57°, and at four more angles to 58.5° (here, `ONEDIP.md`), no tree of cases | the allowance is z(p) or more: the curve of `ARCS.md` fits | 0.109399 |
 | One corner cut at 56° (here, `DIPS.md`), no tree of cases | enough, not exact | 0.109528 |
 | One corner cut at 52.76° (here, `COVER.md`) | enough, not exact | 0.108927 |
 | Parallelogram of 86°, one corner cut (here, `TDIPS.md`), no tree of cases | enough, not exact | 0.108437 |
@@ -32,13 +35,14 @@ no longer than the rectangle, and three short inequalities cover the longer ones
 | Parallelogram of 85°, one corner cut (here, `TILT.md`) | enough, not exact | 0.107995 |
 | Parallelogram of 85°, two parallel cuts (here, `TWO.md`) | enough, not exact | 0.107474 |
 | The same, cuts not parallel (here, `TWO.md`) | enough, not exact | 0.107046 |
-| Parallelogram of 87.5°, two parallel cuts (here, `SECOND_DIP.md`), short trees of cases | enough, not exact | **0.106901** |
+| Parallelogram of 87.5°, two parallel cuts (here, `SECOND_DIP.md`), short trees of cases | enough, not exact | 0.106901 |
+| Hexagon with two cuts not parallel (here, `STRIP.md`), 231,476 cases | enough, not exact | **0.1065942** |
 | One corner cut at 45°, Füredi and Wetzel 2011 | enough, not exact | 0.112242 |
 | Two corners cut, Wichiramala 2018 | enough, numerical | 0.110230 |
 
 The sister project `closed-worm-cover` works on bounds by computer. It has a smaller cover, 0.107751, not published, by millions of cases. `TWO.md` is now under that. The sister project's estimates go down to about 0.1056, so the shape here is not the best of all.
 
-## The idea in three pictures
+## The idea in five pictures
 
 ![The shape of area 0.107496 with the circle, the doubled segment, a thin rectangle and a fat parallelogram inside it](figures/curves.svg)
 
@@ -52,6 +56,14 @@ There is not enough grey to block the whole dip. This parallelogram manages it, 
 ![A rectangle that is stopped all through the first dip of its width, and fits in the second dip](figures/second_dip.svg)
 
 *Why one dip is not always enough. This rectangle is 1 long, and in the shape of `SECOND_DIP.md` the cuts stop it all through its first dip. But it has a second dip, and there it fits. The proof of 0.107496 only looked in one dip and got stuck near such curves. With questions outside that dip, the area went to 0.106901.*
+
+![The worst curve with one dip for a cut at 56°: its arcs, sides and corners, and the curve in the shape at the turns where three lines hold it at once](figures/arcs.svg)
+
+*How far one cut can go. This curve is 1 long. It is made of circle arcs, short straight sides and six corners (`ARCS.md`). The shape is the rectangle with one corner cut at 56°, and the cut is as far in as this curve allows. Three lines hold the curve at once: an arc lies on one side, and two corners lie on the other side and on the cut. As the curve turns, the arc rolls and the corners slide, and there is still no room. The grey outlines are the first and the last turn of each stretch. Only a circle arc of one radius can do that, and the cut fixes the radius. Move the cut in by any amount and this curve has no copy. So at 56° no cover of this kind is under 0.109238, and `DIPS.md` proves 0.109528.*
+
+![The shape of area 0.108183 with the circle, the segment and the square of side 1/4 inside it. The square touches both long sides and both cuts](figures/square.svg)
+
+*The third curve can be a simple one. These three curves decide for a rectangle 1/π wide with two opposite corners cut at 45° (`SQUARE.md`). The circle sets the width, and the segment sets the height. The square touches both long sides and both cuts at the same turn, so neither cut can go deeper. This shape holds the three, so it holds every closed curve of length 1.*
 
 ## What others have done
 
@@ -69,10 +81,10 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 ## Open
 
 1. Which curves decide at the other cut angles?
-   A third curve is needed. The first ripple that works depends on p/90° as a fraction, so one curve for all angles is not to be expected.
-   For cuts of 53° to 60°, `ARCS.md` gives the form of that curve, by numbers: circle arcs of radius t/C and t/S and a few straight sides. From 54.81° to 59.15° its seven numbers are solved, and they give z(p) for one dip. It is not known that a curve with more dips needs no more.
-2. A shape without two pairs of parallel sides. The sister project's numbers suggest that a general pentagon can go to about 0.1067, but then a curve may not be replaced by one with a centre, and the proof grows too fast (`TILT.md`).
-3. A reason instead of a list of cases for the covers under 0.1078. `DIPS.md`, `TDIPS.md`, `TWODIPS.md` and `SHIFTS.md` do it down to 0.107496. `SECOND_DIP.md` goes to 0.106901 with the same reason and short trees of cases. `PAIRS.md` shows that near these shapes the circle alone does not decide.
+   At 45° with two opposite cuts it is the square (`SQUARE.md`). For one cut at 56.7° to 58.5° it is the curve with one dip, at the five angles tried (`ONEDIP.md`). At most other angles a third curve is needed and not known. The first ripple that works depends on p/90° as a fraction, so one curve for all angles is not to be expected.
+   For cuts of 53° to 60°, `ARCS.md` gives the form of that curve, by numbers: circle arcs of radius t/C and t/S and a few straight sides. From 54.81° to 59.15° its seven numbers are solved, and they give z(p) for one dip. Still open: all angles from 56.7° to 58.5° at once, and a rule for two dips at once under 56.6°, where short dips set the limit.
+2. A shape without two pairs of parallel sides. The sister project's numbers suggest that a general pentagon can go to about 0.1067. A curve may then not be replaced by one with a centre, and the first proofs grew too fast (`TILT.md`). `STRIP.md` needs only one pair of parallel sides, and has a hexagon of 0.1065942. No shape without any parallel sides has been tried with it.
+3. A reason instead of a list of cases for the covers under 0.1078. Which curves decide near the hexagon of `STRIP.md`? `DIPS.md`, `TDIPS.md`, `TWODIPS.md` and `SHIFTS.md` do it down to 0.107496. `SECOND_DIP.md` goes to 0.106901 with the same reason and short trees of cases. `PAIRS.md` shows that near these shapes the circle alone does not decide.
 4. That nothing smaller works, over all convex shapes. There is no method for this yet.
 
 ## What happened
@@ -116,6 +128,14 @@ Not found: a longer cut than 0.144882, a cover under 0.110230, or a mean over fo
 | Planted faults, `tilt_faults.py` | All refused |
 | The worst curve with one dip at cuts of 53° to 60°, `arcs.py` | Numerical. Every arc has radius t/C or t/S, to four places |
 | That curve from its equations at 12 cut angles, `seven.py` | Numerical. All 11 conditions of the curve and of its weights hold, the worst by 3·10⁻¹⁵. The grid program agrees to 10⁻⁶ at six dips |
+| The cover 0.1065942, `strip.py strip.xz` and `strip_second.py` | Accepted, 231,476 leaves, least length 1.000001. The second check agrees |
+| Planted faults, `strip_faults.py strip.xz` | All 671 refused |
+| Two corners cut at 45°, `square.py` | Accepted, 33 rows and 1,041 leaves, 2 s |
+| The same by separate code, and the steps by hand on 12,000 curves, `square_second.py` | Agrees |
+| Planted faults, `square_faults.py` | 192 of 194 refused. The other two leave a true proof, by both programs |
+| One cut at 56.7° to 58.5° with z(p) itself, `exact.py exact/*.txt`, and 59°, `onedip.py onedip/59.txt` | All six accepted |
+| The same by separate code, `onedip_second.py exact/*.txt onedip/59.txt` | Agrees |
+| Planted faults, `onedip_faults.py exact/*.txt onedip/59.txt` | All 381 refused |
 | Planted faults, `cover_faults.py` | All 12 refused |
 | Planted faults, `even_faults.py` | All 8 refused |
 | Planted faults, `faults.py` | All 10 refused. The lemma holds on 20,000 random curves, with least ratio 1.000000 |
@@ -157,8 +177,11 @@ python3 tilt.py tilt.gz && python3 tilt_faults.py     # TILT.md, seconds
 python3 pairs.py     # PAIRS.md, half a minute, needs scipy
 python3 arcs.py 56 .25 60.5 62.5     # ARCS.md, three minutes, needs scipy. Arguments: cut angle, grid, shortest and longest dip
 python3 seven.py && python3 seven.py 56 dip 62 && python3 arcs.py 56 .25 62 62 ends     # ARCS.md, the seven numbers, and one dip both ways: 20 seconds and a minute
+python3 square.py && python3 square_second.py && python3 square_faults.py     # SQUARE.md, half a minute
+python3 exact.py exact/*.txt && python3 onedip.py onedip/59.txt && python3 onedip_second.py exact/*.txt onedip/59.txt && python3 onedip_faults.py exact/*.txt onedip/59.txt     # ONEDIP.md, two minutes
+python3 strip.py strip.xz && python3 strip_second.py strip.xz && python3 strip_faults.py strip.xz     # STRIP.md, 44 minutes of one core for the first
 python3 two.py two.gz && python3 two_second.py two.gz && python3 two_faults.py     # TWO.md, seconds
-python3 figures.py     # draws the figures again, ten seconds, needs scipy
+python3 figures.py     # draws the figures again, 15 seconds, needs scipy
 cd search && cargo build --release; A="0.318309886184 0.385588921448"; L=0.160509842427
 OUT=/tmp/raw target/release/slices 1.002 5 $A $L 4 34 90 && python3 ../certificate.py make /tmp/raw ../cases.txt      # writes the cases again
 target/release/attack $A $L 700 1 2; target/release/slope $A 0.18141 260 1 4 0.15222

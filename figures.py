@@ -1,5 +1,5 @@
 """figures.py: draws figures/*.svg for README.md. Needs numpy and scipy. Each area is found again from the corners and must agree with the area that is stated. Each curve in
-figures/curves.svg is put in the shape by a direct fit, and must fit. The curve of figures/dip.svg must have no copy at any turn, by the condition of SHIFTS.md."""
+figures/curves.svg is put in the shape by a direct fit, and must fit. The curve of figures/dip.svg must have no copy at any turn, by the condition of SHIFTS.md. The curve of figures/arcs.svg comes from seven.py: it must be 1 long, and its room in the shape must be 0 on the stretches of turns that ARCS.md names and under 0 at every other turn. The square of figures/square.svg must touch both long sides and both cuts."""
 import math,os,numpy as np
 from scipy.optimize import linprog
 from twodips import consts,verts
@@ -26,14 +26,16 @@ def shapes():
     C=consts(86,51,w2,.003,.025); out.append(("Two parallel cuts","0.107496",.1074961,Q,cut(cut(Q,e(C['ph']),C['t1']),-e(C['ph']),-.025)))
     X=[np.array(v) for v in((.159155,.051886),(.000971,.184618),(-.159155,.198627),(-.159155,-.118213),(-.115917,-.174561),(.159155,-.198627))]; th=rad(85); k=.3680/2
     G=[np.linalg.solve([e(0),e(th)],[s*a/2,t*k]) for s,t in((-1,-1),(1,-1),(1,1),(-1,1))]; out.append(("Two cuts, not parallel","0.107046",.1070456,G,X))
-    w2=.373836; Q=para(rad(87.5),w2); C=consts(87.5,49,w2,.002,.038); out.append(("Sides at 87.5°, deeper cuts","0.106901",.1069006,Q,cut(cut(Q,e(C['ph']),C['t1']),-e(C['ph']),-.038))); return out
+    w2=.373836; Q=para(rad(87.5),w2); C=consts(87.5,49,w2,.002,.038); out.append(("Sides at 87.5°, deeper cuts","0.106901",.1069006,Q,cut(cut(Q,e(C['ph']),C['t1']),-e(C['ph']),-.038)))
+    k=math.sqrt(1/32-1/(4*pi*pi)); out.append(("Two corners, at 45°","0.108183",.1081828,R,cut(cut(R,e(pi/4),(a+k+c)/math.sqrt(2)),-e(pi/4),-(c-k)/math.sqrt(2))))      # the legs of SQUARE.md: b - c - k and c - k
+    Q=para(rad(87.5),.374236); out.append(("87.5°, cuts not parallel","0.106594",.1065942,Q,cut(cut(Q,e(rad(50)),.381147),e(rad(217.5)),-.043))); return out
 def covers():
-    S=shapes(); B=[]; k=560; cw=300; ch=300; kind=["exact","exact","by a reason","by a reason","by 72,811 cases","by 18,338 cases"]
-    for i,(nm,ar,val,full,p) in enumerate(S):
-        assert abs(area(p)-val)<1.5e-6,(nm,area(p),val); q=np.array(full); mid=(q.min(0)+q.max(0))/2; at=(cw*(i%3)+cw/2-k*mid[0],ch*(i//3)+130+k*mid[1])
+    S=shapes(); B=[]; k=500; cw=225; ch=290; kind=["exact","exact","by a reason","by a reason","by 72,811 cases","by 18,338 cases","exact","by 231,476 cases"]
+    for i,n in enumerate((0,1,6,2,3,4,5,7)):               # from the greatest area to the least
+        nm,ar,val,full,p=S[n]; assert abs(area(p)-val)<1.5e-6,(nm,area(p),val); q=np.array(full); mid=(q.min(0)+q.max(0))/2; x,y=cw*(i%4)+cw/2,ch*(i//4)+120; at=(x-k*mid[0],y+k*mid[1])
         B+=[poly(full,at,k,fill=PEACH,stroke=ORANGE,stroke_width=1.5,stroke_dasharray='4 4',stroke_linejoin='round'),poly(p,at,k,fill=PALE,stroke=BLUE,stroke_width=2,stroke_linejoin='round')]
-        x,y=cw*(i%3)+cw/2,ch*(i//3)+130; B+=[text(x,y+2,ar,20,w=600),text(x,y+22,kind[i],13,SOFT),text(x,y+136,nm,15)]
-    save('covers',900,600,'Six convex shapes that hold every closed curve of length 1, with their areas',B)
+        B+=[text(x,y+2,ar,20,w=600),text(x,y+22,kind[n],13,SOFT),text(x,y+128,nm,13.5)]
+    save('covers',900,580,'Eight convex shapes that hold every closed curve of length 1, with their areas',B)
 def fit(K,p):
     """the turn, mirror and shift of K with the most room in the polygon p; and that room"""
     p=np.array(p); p=p if (np.roll(p,-1,0)[0]-p[0])[0]*(p[2]-p[1])[1]-(p[1]-p[0])[1]*(p[2]-p[1])[0]>0 else p[::-1]; d=np.roll(p,-1,0)-p; n=np.c_[d[:,1],-d[:,0]]/np.linalg.norm(d,axis=1)[:,None]; t=(n*p).sum(1); best=(-9,)
@@ -105,4 +107,59 @@ def second_dip():
         if n in k: o+=["<rect x='%d' y='%d' width='14' height='14' rx='3' fill='%s' fill-opacity='.35' stroke='%s'/>"%(X0,y,col[n],col[n]),text(X0+20,y+12,t,13,SOFT,'start')]; X0+=wd
     P_=shapes()[5][4]; room,x,g,put=fit(K,P_); assert room>.004 and (W[int(round(((-x-pi/4)%pi)*N/pi))]<0); mid=(np.min(P_,0)+np.max(P_,0))/2; sc=560; at=(765-sc*mid[0],150+sc*mid[1]); o+=[poly(P_,at,sc,fill=PALE,stroke=BLUE,stroke_width=2,stroke_linejoin='round'),poly(put,at,sc,fill=ORANGE,fill_opacity=.18,stroke=ORANGE,stroke_width=2.5,stroke_linejoin='round'),text(765,280,"in its second dip, with room to spare",13,SOFT)]
     save('second_dip',900,max(y+30,300),'A rectangle that is stopped all through one dip of its width, and fits in the other',o); print('room',round(room,4))
-if __name__=="__main__": covers(); curves(); dip(); second_dip()
+def arcs():
+    """the worst curve with one dip at a cut of 56 degrees, from seven.py: its pieces, and the two stretches of turns where three lines stop it at once"""
+    import seven
+    p=rad(56); form,N=seven.worst(p); t,z,e1,e2,e3=(N[n] for n in('t','z','e1','e2','e3')); m0,m1,m2,m3=(N[n] for n in('m0','m1','m2','m3')); R1,R2,q=t/math.cos(p),t/math.sin(p),pi/2; b=math.sqrt(.25-a*a)
+    seq=[('side',-e3,m3),('arc1',-e3,0),('side',0,m0),('arc1',0,e3),('side',e3,m3),('side',q-e1,m1),('arc2',q-e1,q-e2),('side',q-e2,m2),('side',q+e2,m2),('arc2',q+e2,q+e1),('side',q+e1,m1)]   # half a turn of normals
+    def half(step):
+        P=np.zeros(2); out=[]
+        for kd,u,v in seq:
+            if kd=='side': pts=np.array([P,P+v*e(u+q)])
+            else: n=np.linspace(u,v,max(2,int(math.ceil((v-u)/step))+1)); R=R1 if kd=='arc1' else R2; pts=P+R*np.c_[np.cos(n)-math.cos(u),np.sin(n)-math.sin(u)]
+            out.append((kd,pts)); P=pts[-1]
+        return [(kd,pts-P/2) for kd,pts in out]
+    whole=lambda H:np.vstack([pts[:-1] for kd,pts in H]+[-pts[:-1] for kd,pts in H]); K=whole(half(rad(.02))); L=np.linalg.norm(np.roll(K,-1,0)-K,axis=1).sum()
+    assert abs(L-1)<1e-7 and form=='K' and m0<1e-9,(L,form,m0); assert np.allclose(half(1)[4][1][-1],[N['V'],N['A']],atol=1e-12),'the corner is not where the equations put it'
+    n3=np.array([[-1,0],[0,-1],[math.cos(p),math.sin(p)]])                     # the long side, the base and the cut: the shape is x >= 0, y >= 0, x <= a, y <= b, n3[2] . x <= t
+    def put(r,pts=None):
+        c_,s_=math.cos(r),math.sin(r); T=lambda x:x@np.array([[c_,s_],[-s_,c_]]); Q=T(K); sh=-Q.min(0); Q=Q+sh; i=[int(np.argmax(Q@n)) for n in n3]
+        return min(t-(Q@n3[2]).max(),a-Q[:,0].max(),b-Q[:,1].max()),Q[i],(lambda x:T(x)+sh)
+    rs=np.arange(0,180,.02); room=np.array([put(rad(r))[0] for r in rs]); tight=rs[room>-2e-7]; cut_=np.flatnonzero(np.diff(tight)>.03); runs=[(g[0],g[-1]) for g in np.split(tight,cut_+1)]
+    print("arcs figure: p 56, z %.8f, length %.9f, most room %.1e, turns with no room:"%(z,L,room.max()),["%.2f to %.2f"%r for r in runs])
+    d=math.degrees; want=[(0,d(e3)),(d(e2),d(e1)),(90+d(e1+p),180-d(e2)),(180-d(e3),180)]          # with no middle side the first stretch goes on to +e3, and one more short stretch is tight
+    assert abs(room.max())<2e-7 and len(runs)==4 and all(abs(u-v)<.03 for r_,w_ in zip(runs,want) for u,v in zip(r_,w_)),(runs,want); assert abs(put(N['sg'])[0])<2e-7,'no room is expected at the first turn of the dip'
+    H=half(rad(.5)); col={'arc1':ORANGE,'arc2':AQUA,'side':INK}; wd={'arc1':4,'arc2':4,'side':1.8}; k=600; B=[]
+    line_=lambda pts,at,c_,w_:"<polyline points='%s' fill='none' stroke='%s' stroke-width='%g' stroke-linecap='round' stroke-linejoin='round'/>"%(' '.join("%.2f,%.2f"%(at[0]+k*x,at[1]-k*y) for x,y in pts),c_,w_)
+    def draw(at,T):
+        o=[poly(T(whole(H)),at,k,fill=ORANGE,fill_opacity=.13,stroke='none')]
+        for sg in(1,-1):
+            for kd in('side','arc1','arc2'): o+=[line_(T(sg*pts),at,col[kd],wd[kd]) for d,pts in H if d==kd]
+        return o
+    dot=lambda x,y,at:"<circle cx='%.1f' cy='%.1f' r='4.5' fill='%s' stroke='%s' stroke-width='1.8'/>"%(at[0]+k*x,at[1]-k*y,FACE,INK)
+    B.append(text(24,28,"The worst curve with one dip, for a cut at 56°, 1 long",15,INK,'start',600)); at=(150,205); B+=draw(at,lambda x:x)
+    for sg in(1,-1): B+=["<circle cx='%.1f' cy='%.1f' r='3' fill='%s'/>"%(at[0]+k*sg*x,at[1]-k*sg*y,INK) for x,y in(H[4][1][-1],H[7][1][-1],H[10][1][-1])]
+    for i,(c_,w_,nm) in enumerate(((ORANGE,4,"arc of radius t/C"),(AQUA,4,"arc of radius t/S"),(INK,1.8,"straight side"))): y=350+19*i; B+=[line(30,y,54,y,c_,w_),text(62,y+4.5,nm,13,SOFT,'start')]
+    B+=["<circle cx='42' cy='407' r='3' fill='%s'/>"%INK,text(62,411.5,"corner",13,SOFT,'start')]
+    S_=cut([np.array(v) for v in((0,0),(a,0),(a,b),(0,b))],n3[2],t); mid=np.array([a,b])/2
+    for j,(lo,hi,l1,l2,l3) in enumerate(((-math.degrees(e3),math.degrees(e3),"The orange arc rolls on the left side.","Two corners slide","on the base and on the cut."),(math.degrees(e2),math.degrees(e1),"The green arc rolls on the base.","Two corners slide","on the left side and on the cut."))):
+        x=450+300*j; at=(x-k*mid[0],195+k*mid[1]); B.append(poly(S_,at,k,fill=PALE,stroke=BLUE,stroke_width=2,stroke_linejoin='round'))
+        for r in(lo,hi): B.append(poly(put(rad(r))[2](whole(H)),at,k,fill='none',stroke='#aaaaaa',stroke_width=1.2,stroke_linejoin='round'))
+        room_,touch,T=put(rad((lo+hi)/2)); B+=draw(at,T)+[dot(u,v,at) for u,v in touch]
+        B+=[text(x,62,"No room for %.1f° of turns"%(hi-lo),14,INK,w=600),text(x,354,l1,13,SOFT),text(x,373,l2,13,SOFT),text(x,392,l3,13,SOFT)]
+    save('arcs',900,428,'The worst curve with one dip for a cut at 56 degrees, its arcs, and how the shape stops it with three lines at once',B)
+def square():
+    """the shape of SQUARE.md with the three curves that decide. The square is put at its tight turn: two corners on the long sides, two on the cuts"""
+    p=np.array(shapes()[6][4]); b=math.sqrt(.25-a*a); T=np.arange(720)*pi/360; y=math.asin(16/pi**2-1)/2; B=[]; k=600; cw=300; mid=np.array([a,b])/2; r,s=b-c-math.sqrt(1/32-a*a/4),c-math.sqrt(1/32-a*a/4)
+    Q=np.array([[1,1],[-1,1],[-1,-1],[1,-1]])/8@np.array([[math.cos(y),math.sin(y)],[-math.sin(y),math.cos(y)]]); lines=[(e(0),a),(-e(0),0.),(e(pi/4),(a+b-r)/math.sqrt(2)),(-e(pi/4),-s/math.sqrt(2))]
+    sq=None
+    for K in(Q,Q*[-1,1]):                                   # the shift: the middle of the strip, and then the first cut is touched
+        q=K+[a/2,0]; q=q+[0,(a+b-r)-q.sum(1).max()]; room=min(t-(q@n).max() for n,t in lines+[(e(pi/2),b),(-e(pi/2),0.)]); print("square figure: room of the square %.1e"%room)
+        if room>-1e-12: sq=q; break
+    assert sq is not None and all(abs(t-(sq@n).max())<1e-12 for n,t in lines),'the square must touch both long sides and both cuts'; dots=[sq[int(np.argmax(sq@n))] for n,_ in lines]; assert len({tuple(z) for z in dots})==4
+    seg=np.array([[a,0],[0,b]]); assert abs(np.linalg.norm(seg[0]-seg[1])-.5)<1e-12; ro=fit(np.c_[np.cos(T),np.sin(T)]*c,p); assert ro[0]>-2e-6
+    for i,(nm,l1,l2,put,D) in enumerate((("The circle","It needs the width 1/π.","The cuts leave it some room.",ro[3],[]),("The segment, there and back","It needs one whole diagonal.","A third cut would take it away.",seg,seg),("The square of side 1/4","It touches two sides and both cuts.","So neither cut can go deeper.",sq,dots))):
+        x=cw*i+cw/2; at=(x-k*mid[0],145+k*mid[1]); B+=[poly(p,at,k,fill=PALE,stroke=BLUE,stroke_width=2,stroke_linejoin='round'),poly(put,at,k,fill=ORANGE,fill_opacity=.18,stroke=ORANGE,stroke_width=2.5,stroke_linejoin='round')]
+        B+=["<circle cx='%.1f' cy='%.1f' r='4.5' fill='%s' stroke='%s' stroke-width='1.8'/>"%(at[0]+k*u,at[1]-k*v,FACE,INK) for u,v in D]+[text(x,293,nm,15),text(x,314,l1,13,SOFT),text(x,332,l2,13,SOFT)]
+    save('square',900,350,'The shape of area 0.108183 with the circle, the segment and the square, the three curves that decide',B)
+if __name__=="__main__": covers(); curves(); dip(); second_dip(); arcs(); square()
