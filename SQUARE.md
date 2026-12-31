@@ -22,7 +22,7 @@ holds a congruent copy of every closed curve of length 1. Its area is **0.108182
 
 **So the third curve for two cuts at 45° is the square.** For one cut at 45° the circle and the segment are enough (`ARGUMENT.md`), with area 0.109855.
 
-This is not the smallest cover here: `STRIP.md` has 0.1065942. It is the smallest with an exact condition.
+This is not the smallest cover here: `STRIP.md` has 0.1064208. It is the smallest with an exact condition.
 
 ## A third cut does not help
 

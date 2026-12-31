@@ -1,4 +1,4 @@
-# One proof for any polygon with two parallel sides: area 0.1065942
+# One proof for any polygon with two parallel sides: areas 0.1065942 and 0.1064208
 
 No mathematician has read this. The fact M is by a sub-agent (Fable), in `SHIFTS.md`. The rest is by a second model. Angles are in degrees. c = 1/(2π).
 
@@ -21,7 +21,7 @@ The first two sides are parallel, and exactly 1/π apart. The two cut corners ar
 
 Corners: (0.318310, 0.230458), (0.154581, 0.367843), (0, 0.374593), (0, 0.070635), (0.056079, −0.002448), (0.318310, −0.013898).
 
-The least before it was 0.106901 (`SECOND_DIP.md`).
+The least before it was 0.106901 (`SECOND_DIP.md`). A second hexagon, further down, brings it to **0.1064208** by the same proof.
 
 **What is new is the method.** The earlier proofs were made for one family of shapes, and each had its own steps by hand. This one takes any convex polygon with two parallel sides that are A ≥ 1/π apart. There are no steps by hand for short dips, long dips, curves of constant width, or rectangles. They are cases like the others.
 
@@ -94,7 +94,7 @@ The attack and the walk are numerical. They can find an error, but they prove no
 
 ## A second hexagon, by the same proof: area 0.1064208
 
-**Its second check is not finished yet.** All the other checks have passed. Until it is, 0.1065942 is the result to use.
+**This is the least area so far.** It has passed the same checks as the first one.
 
 | Direction u | b |
 |---|---|
@@ -112,7 +112,7 @@ Corners: (0.318310, 0.564549), (0.280909, 0.635175), (0, 0.665364), (0, 0.413690
 | Test | Result |
 |---|---|
 | `strip.py` | Accepted. 426 ranges, 599,687 leaves (at most 5,011 in one range), 4,709,357 cells, least length 1.000001 |
-| `strip_second.py` | **Not finished yet** |
+| `strip_second.py` | Agrees at 1,799,033 points, least length 1.0000017 |
 | `strip_faults.py` | 677 planted, all refused |
 | Curves walked through the trees | 1,600 curves, 1,745 dips, 6,914 leaves met (at most 52 different ones in a run of 200). No fact fails by more than 2.8·10⁻¹⁶ |
 | Attack | 1.00006 on the kept curves (the circle polygon), 1.0004 from the attack. All 37,858 kept bad curves fit |

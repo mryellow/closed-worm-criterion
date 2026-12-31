@@ -36,9 +36,9 @@
 <text x='562.5' y='412.0' font-size='20' fill='#191919' text-anchor='middle' font-weight='600'>0.106901</text>
 <text x='562.5' y='432.0' font-size='13' fill='#666666' text-anchor='middle' font-weight='400'>by 18,338 cases</text>
 <text x='562.5' y='538.0' font-size='13.5' fill='#191919' text-anchor='middle' font-weight='400'>Sides at 87.5°, deeper cuts</text>
-<polygon points='707.92,500.17 867.08,507.12 867.08,319.83 707.92,312.88' fill='#fde3d5' stroke='#f47230' stroke-width='1.5' stroke-dasharray='4 4' stroke-linejoin='round'/>
-<polygon points='735.96,501.40 867.08,507.12 867.08,384.94 785.21,316.25 707.92,312.88 707.92,464.86' fill='#e3eefb' stroke='#257de0' stroke-width='2' stroke-linejoin='round'/>
-<text x='787.5' y='412.0' font-size='20' fill='#191919' text-anchor='middle' font-weight='600'>0.106594</text>
-<text x='787.5' y='432.0' font-size='13' fill='#666666' text-anchor='middle' font-weight='400'>by 231,476 cases</text>
-<text x='787.5' y='538.0' font-size='13.5' fill='#191919' text-anchor='middle' font-weight='400'>87.5°, cuts not parallel</text>
+<polygon points='867.08,505.46 867.08,328.41 707.92,311.31 707.92,508.69' fill='#fde3d5' stroke='#f47230' stroke-width='1.5' stroke-dasharray='4 4' stroke-linejoin='round'/>
+<polygon points='867.08,505.46 867.08,361.71 848.38,326.40 707.92,311.31 707.92,437.14 788.42,507.06' fill='#e3eefb' stroke='#257de0' stroke-width='2' stroke-linejoin='round'/>
+<text x='787.5' y='412.0' font-size='20' fill='#191919' text-anchor='middle' font-weight='600'>0.106421</text>
+<text x='787.5' y='432.0' font-size='13' fill='#666666' text-anchor='middle' font-weight='400'>by 599,687 cases</text>
+<text x='787.5' y='538.0' font-size='13.5' fill='#191919' text-anchor='middle' font-weight='400'>One pair of parallel sides</text>
 </svg>

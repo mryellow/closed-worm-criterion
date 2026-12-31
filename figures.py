@@ -28,9 +28,11 @@ def shapes():
     G=[np.linalg.solve([e(0),e(th)],[s*a/2,t*k]) for s,t in((-1,-1),(1,-1),(1,1),(-1,1))]; out.append(("Two cuts, not parallel","0.107046",.1070456,G,X))
     w2=.373836; Q=para(rad(87.5),w2); C=consts(87.5,49,w2,.002,.038); out.append(("Sides at 87.5°, deeper cuts","0.106901",.1069006,Q,cut(cut(Q,e(C['ph']),C['t1']),-e(C['ph']),-.038)))
     k=math.sqrt(1/32-1/(4*pi*pi)); out.append(("Two corners, at 45°","0.108183",.1081828,R,cut(cut(R,e(pi/4),(a+k+c)/math.sqrt(2)),-e(pi/4),-(c-k)/math.sqrt(2))))      # the legs of SQUARE.md: b - c - k and c - k
-    Q=para(rad(87.5),.374236); out.append(("87.5°, cuts not parallel","0.106594",.1065942,Q,cut(cut(Q,e(rad(50)),.381147),e(rad(217.5)),-.043))); return out
+    Q=[np.array(v,float) for v in((0,-1),(a,-1),(a,1),(0,1))]
+    for u,b in((83.866,.661555),(271.166,-.27053)): Q=cut(Q,e(rad(u)),b)
+    out.append(("One pair of parallel sides","0.106421",.1064208,Q,cut(cut(Q,e(rad(27.904)),.545505),e(rad(229.026)),-.312339))); return out          # the second hexagon of STRIP.md
 def covers():
-    S=shapes(); B=[]; k=500; cw=225; ch=290; kind=["exact","exact","by a reason","by a reason","by 72,811 cases","by 18,338 cases","exact","by 231,476 cases"]
+    S=shapes(); B=[]; k=500; cw=225; ch=290; kind=["exact","exact","by a reason","by a reason","by 72,811 cases","by 18,338 cases","exact","by 599,687 cases"]
     for i,n in enumerate((0,1,6,2,3,4,5,7)):               # from the greatest area to the least
         nm,ar,val,full,p=S[n]; assert abs(area(p)-val)<1.5e-6,(nm,area(p),val); q=np.array(full); mid=(q.min(0)+q.max(0))/2; x,y=cw*(i%4)+cw/2,ch*(i//4)+120; at=(x-k*mid[0],y+k*mid[1])
         B+=[poly(full,at,k,fill=PEACH,stroke=ORANGE,stroke_width=1.5,stroke_dasharray='4 4',stroke_linejoin='round'),poly(p,at,k,fill=PALE,stroke=BLUE,stroke_width=2,stroke_linejoin='round')]
