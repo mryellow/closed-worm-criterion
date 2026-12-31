@@ -5,7 +5,7 @@ Which convex shapes hold every closed curve of length 1? One argument for all cu
 **The goal** is a method, not a bound: one argument that decides, for a whole family of shapes, which of them hold a congruent copy of every closed curve of length 1. It gives an exact condition, and it does not search over curves or over shapes.
 Given such a condition, the smallest shape of the family is ordinary calculus. The far end of this is Moser's worm problem for closed curves: the smallest convex shape of any kind.
 
-**Where it stands (2026-12-30).** There is an exact condition for a rectangle 1/π wide with one corner cut at 45°: the circle and the doubled segment fit. The proof is `ARGUMENT.md`: a mean over all angles covers every curve
+**Where it stands (2026-12-31).** There is an exact condition for a rectangle 1/π wide with one corner cut at 45°: the circle and the doubled segment fit. The proof is `ARGUMENT.md`: a mean over all angles covers every curve
 no longer than the rectangle, and three short inequalities cover the longer ones. It needs no list of cases and no computer. An earlier list of 20 cases is kept as a second check. It is the least area for one corner cut at 45° and any width.
 **At nearly every other angle the condition fails** (`ANGLES.md`): a circle with a small ripple is shorter and still does not fit. The exceptions are 90° over an even number, and there it is exact, for every even number (`EVEN.md`, `LONG.md`). **So for a cut angle under 70.2° the question has a full answer.** For the angles other than 45° one step is a table of 17 sets of weights, checked by computer.
 **An exact condition for parallelograms, with no tree of cases** (`PARALLELOGRAM.md`): with a strip 1/π wide and an angle from 85.67° to 90°, the circle and the rectangles of perimeter 1 decide. The idea is to follow one dip of the curve's width, where the reason that it does not fit cannot change.
@@ -41,7 +41,7 @@ no longer than the rectangle, and three short inequalities cover the longer ones
 | One corner cut at 45°, Füredi and Wetzel 2011 | enough, not exact | 0.112242 |
 | Two corners cut, Wichiramala 2018 | enough, numerical | 0.110230 |
 
-The sister project `closed-worm-cover` works on bounds by computer. It has a smaller cover, 0.107751, not published, by millions of cases. `TWO.md` is now under that. The sister project's estimates go down to about 0.1056, so the shape here is not the best of all.
+The sister project [`closed-worm-cover`](https://github.com/mryellow/closed-worm-cover) works on bounds by computer. **Two covers that come from this repo are proved there in Lean:** one of area less than 0.1075, from the hexagon and the 6,750 cases of `TWO.md`, and one of area less than 0.107, from the first hexagon of `STRIP.md`, made a little larger, with a tree of cases of its own. It also proves in Lean that every convex cover has area more than 0.1004. The smaller covers here, down to 0.1064208, are checked by programs in floating point and are not proved in Lean. The sister project's estimates go down to about 0.1056, so the shape here is not the best of all.
 
 ## The idea in five pictures
 
